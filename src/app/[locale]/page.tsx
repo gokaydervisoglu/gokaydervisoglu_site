@@ -49,7 +49,6 @@ export default async function Home({
       gap="xl"
       horizontal="center"
       vertical="center"
-      style={{ minHeight: "calc(100vh - 120px)" }}
     >
       <Schema
         as="webPage"
