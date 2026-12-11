@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useCallback } from "react";
+import { useEffect, useCallback, useState } from "react";
+import { createPortal } from "react-dom";
 import styles from "./CertificateModal.module.scss";
 
 interface CertificateModalProps {
@@ -9,6 +10,8 @@ interface CertificateModalProps {
   title: string;
   imageUrl: string;
   verifyUrl: string;
+  verifyText?: string;
+  imageErrorText?: string;
 }
 
 export const CertificateModal: React.FC<CertificateModalProps> = ({
@@ -17,7 +20,17 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
   title,
   imageUrl,
   verifyUrl,
+  verifyText = "Verify certificate",
+  imageErrorText = "The certificate image could not be loaded. You can view it on the verification page.",
 }) => {
+  // Portals need document.body, which only exists after mount.
+  const [mounted, setMounted] = useState(false);
+  const [imageFailed, setImageFailed] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   const handleEscKey = useCallback(
     (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -34,32 +47,59 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
   };
 
   useEffect(() => {
-    if (isOpen) {
-      document.addEventListener("keydown", handleEscKey);
-      document.body.style.overflow = "hidden";
-    }
+    if (!isOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.addEventListener("keydown", handleEscKey);
+    document.body.style.overflow = "hidden";
 
     return () => {
       document.removeEventListener("keydown", handleEscKey);
-      document.body.style.overflow = "auto";
+      document.body.style.overflow = previousOverflow;
     };
   }, [isOpen, handleEscKey]);
 
-  if (!isOpen) return null;
+  if (!isOpen || !mounted) return null;
 
-  return (
-    <div className={styles.modal} onClick={handleBackdropClick}>
+  // Render on document.body so no transformed or animated ancestor on the
+  // page can turn position: fixed into a clipped, off-screen box (iOS Safari).
+  return createPortal(
+    <div
+      className={styles.modal}
+      onClick={handleBackdropClick}
+      role="dialog"
+      aria-modal="true"
+      aria-label={title}
+    >
       <div className={styles.modalContent}>
-        <button className={styles.closeButton} onClick={onClose} aria-label="Close modal">
+        <button className={styles.closeButton} onClick={onClose} aria-label="Close">
           ×
         </button>
         <div className={styles.certificateContainer}>
-          <a href={verifyUrl} target="_blank" rel="noopener noreferrer">
-            <img src={imageUrl} alt={title} className={styles.certificateImage} />
+          {imageFailed ? (
+            <p className={styles.imageError}>{imageErrorText}</p>
+          ) : (
+            <img
+              src={imageUrl}
+              alt={title}
+              className={styles.certificateImage}
+              onError={() => setImageFailed(true)}
+            />
+          )}
+        </div>
+        <div className={styles.verifyLinkContainer}>
+          <a
+            href={verifyUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.verifyLink}
+          >
+            {verifyText} ↗
           </a>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };
 

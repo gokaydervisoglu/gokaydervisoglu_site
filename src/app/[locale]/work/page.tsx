@@ -51,7 +51,7 @@ export default async function Work({
       <Heading marginBottom="l" variant="heading-strong-xl" align="center">
         {work.title}
       </Heading>
-      <Projects locale={locale} />
+      <Projects locale={locale} showFilter />
     </Column>
   );
 }
