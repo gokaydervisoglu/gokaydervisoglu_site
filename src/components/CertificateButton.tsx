@@ -10,6 +10,7 @@ interface CertificateButtonProps {
   verifyUrl: string;
   buttonText?: string;
   verifyText?: string;
+  imageErrorText?: string;
 }
 
 export const CertificateButton: React.FC<CertificateButtonProps> = ({
@@ -18,6 +19,7 @@ export const CertificateButton: React.FC<CertificateButtonProps> = ({
   verifyUrl,
   buttonText = "View Certificate",
   verifyText,
+  imageErrorText,
 }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -38,6 +40,7 @@ export const CertificateButton: React.FC<CertificateButtonProps> = ({
         imageUrl={imageUrl}
         verifyUrl={verifyUrl}
         verifyText={verifyText}
+        imageErrorText={imageErrorText}
       />
     </>
   );

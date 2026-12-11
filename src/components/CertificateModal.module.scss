@@ -243,3 +243,10 @@
     transform: translateX(2px);
   }
 }
+
+.imageError {
+  color: var(--neutral-on-background-medium);
+  text-align: center;
+  padding: var(--static-space-32) var(--static-space-16);
+  margin: 0;
+}

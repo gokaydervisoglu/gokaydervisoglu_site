@@ -11,6 +11,7 @@ interface CertificateModalProps {
   imageUrl: string;
   verifyUrl: string;
   verifyText?: string;
+  imageErrorText?: string;
 }
 
 export const CertificateModal: React.FC<CertificateModalProps> = ({
@@ -20,9 +21,11 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
   imageUrl,
   verifyUrl,
   verifyText = "Verify certificate",
+  imageErrorText = "The certificate image could not be loaded. You can view it on the verification page.",
 }) => {
   // Portals need document.body, which only exists after mount.
   const [mounted, setMounted] = useState(false);
+  const [imageFailed, setImageFailed] = useState(false);
 
   useEffect(() => {
     setMounted(true);
@@ -73,7 +76,16 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
           ×
         </button>
         <div className={styles.certificateContainer}>
-          <img src={imageUrl} alt={title} className={styles.certificateImage} />
+          {imageFailed ? (
+            <p className={styles.imageError}>{imageErrorText}</p>
+          ) : (
+            <img
+              src={imageUrl}
+              alt={title}
+              className={styles.certificateImage}
+              onError={() => setImageFailed(true)}
+            />
+          )}
         </div>
         <div className={styles.verifyLinkContainer}>
           <a
