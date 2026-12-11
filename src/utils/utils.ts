@@ -17,6 +17,7 @@ type Metadata = {
   image?: string;
   images: string[];
   tags?: string[];
+  categories?: string[];
   team: Team[];
   link?: string;
 };
@@ -48,6 +49,7 @@ function readMDXFile(filePath: string) {
     image: data.image || "",
     images: data.images || [],
     tags: data.tags || [],
+    categories: data.categories || [],
     team: data.team || [],
     link: data.link || "",
   };

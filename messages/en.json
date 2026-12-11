@@ -20,7 +20,8 @@
     "sublineStrong": "Computer Engineer",
     "sublinePost": " with hands-on experience in software development and system design. I have worked on web services, backend systems, software testing processes, and system integration, and developed various engineering projects in artificial intelligence and computer vision.",
     "viewProjects": "View Projects",
-    "getInTouch": "Get In Touch"
+    "getInTouch": "Get In Touch",
+    "downloadCV": "Download CV"
   },
   "about": {
     "label": "About",
@@ -106,7 +107,13 @@
     "title": "Projects – Gökay Dervişoğlu",
     "description": "AI, embedded systems and software projects by Gökay Dervişoğlu",
     "backToProjects": "← Back to Projects",
-    "relatedProjects": "Related projects"
+    "relatedProjects": "Related projects",
+    "filter": {
+      "all": "All",
+      "software": "Software",
+      "ai": "AI & Computer Vision",
+      "embedded": "Embedded & UAV"
+    }
   },
   "blog": {
     "label": "Blog",

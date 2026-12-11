@@ -20,7 +20,8 @@
     "sublineStrong": "Bilgisayar Mühendisiyim",
     "sublinePost": ". Web servisleri, backend sistemler, yazılım test süreçleri ve sistem entegrasyonu üzerine çalıştım; yapay zeka ve bilgisayarlı görü alanında çeşitli mühendislik projeleri geliştirdim.",
     "viewProjects": "Projeleri Gör",
-    "getInTouch": "İletişime Geç"
+    "getInTouch": "İletişime Geç",
+    "downloadCV": "CV'yi İndir"
   },
   "about": {
     "label": "Hakkımda",
@@ -106,7 +107,13 @@
     "title": "Projeler – Gökay Dervişoğlu",
     "description": "Gökay Dervişoğlu'nun yapay zeka, gömülü sistemler ve yazılım projeleri",
     "backToProjects": "← Projelere Dön",
-    "relatedProjects": "İlgili projeler"
+    "relatedProjects": "İlgili projeler",
+    "filter": {
+      "all": "Tümü",
+      "software": "Yazılım",
+      "ai": "Yapay Zeka & Görüntü İşleme",
+      "embedded": "Gömülü & İHA"
+    }
   },
   "blog": {
     "label": "Blog",

@@ -98,7 +98,7 @@ export default async function Home({
             </Text>
           </RevealFx>
           <RevealFx paddingTop="12" delay={0.4} horizontal="center">
-            <Row gap="16" horizontal="center" vertical="center">
+            <Row gap="16" horizontal="center" vertical="center" wrap>
               <Button
                 id="projects"
                 data-border="rounded"
@@ -117,6 +117,16 @@ export default async function Home({
                 size="m"
               >
                 {t("home.getInTouch")}
+              </Button>
+              <Button
+                id="cv"
+                data-border="rounded"
+                href="/cv/gokay-dervisoglu-cv.pdf"
+                variant="tertiary"
+                size="m"
+                prefixIcon="document"
+              >
+                {t("home.downloadCV")}
               </Button>
             </Row>
           </RevealFx>
