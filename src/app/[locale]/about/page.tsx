@@ -80,19 +80,21 @@ export default async function About({
           </div>
           <p className={styles.lead}>{t("about.intro.description")}</p>
         </div>
-        <aside className={`${styles.card} ${styles.pcard}`}>
+        <aside className={styles.pcard}>
           <img className={`${styles.ph} ${styles.hideSm}`} src={person.avatar} alt={person.name} />
-          <p className={styles.loc}>
-            <KIcon name="pin" size={15} /> {t("contact.locationValue")}
-          </p>
-          <div className={styles.chips}>
-            {languages.map((language) => (
-              <span key={language} className={styles.chip}>
-                {language}
-              </span>
-            ))}
+          <div className={styles.pinfo}>
+            <p className={styles.loc}>
+              <KIcon name="pin" size={15} /> {t("contact.locationValue")}
+            </p>
+            <div className={styles.chips}>
+              {languages.map((language) => (
+                <span key={language} className={styles.chip}>
+                  {language}
+                </span>
+              ))}
+            </div>
+            <Socials className={styles.socialsShift} />
           </div>
-          <Socials className={styles.socialsShift} />
         </aside>
       </section>
 

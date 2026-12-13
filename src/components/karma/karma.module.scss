@@ -343,17 +343,30 @@ $sm: 760px;
   display: none;
 }
 
+/* Photo and the facts under it stand on their own, with no card around them */
 .pcard {
-  padding: 14px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
+}
+
+.pinfo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+
+  .socialsShift {
+    margin-left: -11px;
+  }
 }
 
 .ph {
   width: 100%;
   aspect-ratio: 4 / 5;
-  border-radius: 14px;
+  border-radius: 20px;
+  border: 1px solid var(--k-line);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
   object-fit: cover;
   object-position: 50% 22%;
   display: block;
@@ -588,10 +601,9 @@ a.achItem:hover {
 
 .pc {
   display: flex;
-  align-items: stretch;
+  flex-direction: column;
   color: var(--k-fg);
   text-decoration: none;
-  min-height: 132px;
   background: var(--k-card);
   border: 0;
   border-radius: 0;
@@ -603,7 +615,7 @@ a.achItem:hover {
   }
 
   &:hover .badge {
-    box-shadow: inset -3px 0 0 var(--k-accent);
+    box-shadow: inset 0 -2px 0 var(--k-accent);
   }
 
   .ptitle {
@@ -623,23 +635,23 @@ a.achItem:hover {
   text-align: left;
 }
 
-/* Vertical strip on the left side of each card */
+/* Thin strip across the top of each card */
 .badge {
-  flex: 0 0 96px;
+  flex: none;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 4px;
-  padding: 12px 8px;
-  text-align: center;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 16px;
+  text-align: left;
   background: var(--k-tile);
-  border-right: 1px solid var(--k-line);
+  border-bottom: 1px solid var(--k-line);
   transition: box-shadow 0.15s;
 }
 
 .met {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: -0.01em;
   line-height: 1.15;
@@ -648,7 +660,7 @@ a.achItem:hover {
 }
 
 .metl {
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.25;
   color: var(--k-muted);
 }
@@ -906,6 +918,19 @@ a.achItem:hover {
     flex-wrap: wrap;
     align-items: center;
     gap: 8px 10px;
+    padding: 14px;
+    background: var(--k-card);
+    border: 1px solid var(--k-line);
+    border-radius: 20px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  }
+
+  .pinfo {
+    display: contents;
+
+    .socialsShift {
+      margin-left: -8px;
+    }
   }
 
   .stats {
@@ -999,26 +1024,8 @@ a.achItem:hover {
     margin-top: 16px;
   }
 
-  /* On phones the strip sits across the top of the card, so a list of cards reads lighter */
-  .pc {
-    min-height: 0;
-    flex-direction: column;
-
-    &:hover .badge {
-      box-shadow: inset 0 -2px 0 var(--k-accent);
-    }
-  }
-
   .badge {
-    flex: none;
-    flex-direction: row;
-    justify-content: flex-start;
-    align-items: baseline;
-    gap: 8px;
     padding: 7px 14px;
-    text-align: left;
-    border-right: 0;
-    border-bottom: 1px solid var(--k-line);
   }
 
   .met {
