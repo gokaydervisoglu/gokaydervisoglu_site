@@ -27,8 +27,6 @@ export async function generateMetadata({
   });
 }
 
-type Stat = { value: string; label: string };
-
 export default async function About({
   params,
 }: {
@@ -39,7 +37,6 @@ export default async function About({
 
   const t = await getTranslations({ locale });
   const { about } = renderContent(t);
-  const stats = t.raw("karma.about.stats") as Stat[];
   const languages = t.raw("karma.about.languages") as string[];
   const eyebrow = t("karma.about.eyebrow");
 
@@ -99,15 +96,6 @@ export default async function About({
           <img className={styles.ph} src={person.avatar} alt={person.name} />
         </aside>
       </section>
-
-      <div className={styles.stats}>
-        {stats.map((stat) => (
-          <div key={stat.label} className={`${styles.card} ${styles.stat}`}>
-            <b>{stat.value}</b>
-            <span>{stat.label}</span>
-          </div>
-        ))}
-      </div>
 
       <div className={styles.abody}>
         <SectionNav sections={sections} label={t("karma.about.sections")} />
