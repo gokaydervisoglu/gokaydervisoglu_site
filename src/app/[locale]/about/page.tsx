@@ -79,13 +79,11 @@ export default async function About({
             </div>
           </div>
           <p className={styles.lead}>{t("about.intro.description")}</p>
-        </div>
-        <aside className={styles.pcard}>
-          <img className={`${styles.ph} ${styles.hideSm}`} src={person.avatar} alt={person.name} />
           <div className={styles.pinfo}>
             <p className={styles.loc}>
               <KIcon name="pin" size={15} /> {t("contact.locationValue")}
             </p>
+            <span className={styles.pinfoSep} aria-hidden="true" />
             <div className={styles.chips}>
               {languages.map((language) => (
                 <span key={language} className={styles.chip}>
@@ -93,8 +91,12 @@ export default async function About({
                 </span>
               ))}
             </div>
+            <span className={styles.pinfoSep} aria-hidden="true" />
             <Socials className={styles.socialsShift} />
           </div>
+        </div>
+        <aside className={`${styles.pcard} ${styles.hideSm}`}>
+          <img className={styles.ph} src={person.avatar} alt={person.name} />
         </aside>
       </section>
 

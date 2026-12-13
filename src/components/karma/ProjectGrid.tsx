@@ -36,7 +36,7 @@ export function ProjectGrid({
           ))}
         </div>
       </section>
-      <div className={styles.pgrid}>
+      <div className={styles.plist}>
         {projects
           .filter((p) => filter === "all" || p.category === filter)
           .map((project) => (

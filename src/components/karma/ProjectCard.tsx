@@ -1,7 +1,9 @@
 import { Link } from "@/i18n/routing";
 import type { ProjectItem } from "./getProjectItems";
+import { KIcon } from "./Icons";
 import styles from "./karma.module.scss";
 
+// One project as a row of a plain list: the defining number on the left, then the title and a short description.
 export function ProjectCard({
   project,
   headingLevel = "h2",
@@ -11,24 +13,22 @@ export function ProjectCard({
 }) {
   const Heading = headingLevel;
   return (
-    <Link href={`/work/${project.slug}`} className={`${styles.card} ${styles.pc}`}>
-      <div className={styles.badge}>
-        <span className={styles.met}>{project.metric}</span>
-        <span className={styles.metl}>{project.metricLabel}</span>
-      </div>
-      <div className={styles.pbody}>
-        <p className={styles.pmeta}>
+    <Link href={`/work/${project.slug}`} className={styles.pr}>
+      <span className={styles.prm}>
+        <b>{project.metric}</b>
+        <span>{project.metricLabel}</span>
+      </span>
+      <span className={styles.prtx}>
+        <span className={styles.pmeta}>
           {project.event ? `${project.event} · ` : ""}
           {project.date}
-        </p>
+        </span>
         <Heading className={styles.ptitle}>{project.title}</Heading>
-        <p className={styles.pdesc}>{project.description}</p>
-        <div className={styles.ptags}>
-          {project.tags.map((tag) => (
-            <span key={tag}>{tag}</span>
-          ))}
-        </div>
-      </div>
+        <span className={styles.pdesc}>{project.description}</span>
+      </span>
+      <span className={styles.prar} aria-hidden="true">
+        <KIcon name="arrow" size={18} />
+      </span>
     </Link>
   );
 }

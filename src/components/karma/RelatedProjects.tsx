@@ -3,7 +3,7 @@ import { getProjectItems } from "./getProjectItems";
 import { ProjectCard } from "./ProjectCard";
 import styles from "./karma.module.scss";
 
-// "Related projects" at the end of a project page, in the same joined cards as the Projects page.
+// "Related projects" at the end of a project page, in the same list rows as the Projects page.
 export async function RelatedProjects({
   locale,
   exclude,
@@ -24,7 +24,7 @@ export async function RelatedProjects({
   if (picks.length === 0) return null;
 
   return (
-    <div className={`${styles.pgrid} ${styles.related}`}>
+    <div className={`${styles.plist} ${styles.related}`}>
       {picks.map((project) => (
         <ProjectCard key={project.slug} project={project} headingLevel="h3" />
       ))}
