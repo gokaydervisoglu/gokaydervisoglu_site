@@ -15,6 +15,7 @@ import {
 import { Providers } from "@/components";
 import { effects, fonts, style, dataStyle } from "@/resources";
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { getLocale } from "next-intl/server";
 
 export default async function RootLayout({
@@ -148,6 +149,7 @@ export default async function RootLayout({
         </Column>
       </Providers>
       <Analytics />
+      <SpeedInsights />
     </Flex>
   );
 }
