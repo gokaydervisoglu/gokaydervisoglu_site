@@ -56,6 +56,7 @@ export default async function Work({
         filterLabel={t("karma.work.filterLabel")}
         labels={{
           all: t("karma.work.filters.all"),
+          personal: t("karma.work.filters.personal"),
           ai: t("karma.work.filters.ai"),
           uav: t("karma.work.filters.uav"),
         }}

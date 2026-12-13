@@ -1,0 +1,36 @@
+---
+title: "WARD — Personal AI Styling App"
+publishedAt: "2026-12-06"
+summary: "An iPhone-first web app that knows your wardrobe: it catalogs your clothes from photos and suggests ranked outfits for the occasion. Currently in development and invite-only."
+images: []
+team:
+  - name: "Gökay Dervişoğlu"
+    role: "Developer"
+    avatar: "/images/avatar.jpg"
+    linkedIn: "https://www.linkedin.com/in/gokaydervisoglu/"
+tags:
+  - "Next.js"
+  - "Supabase"
+  - "TypeScript"
+  - "AI"
+---
+
+## Overview
+
+WARD is a wardrobe-aware personal styling assistant. It is built as an iPhone-first progressive web app that can be installed on the home screen, with Turkish as the default language and English supported. The project is in active development and access is invite-only for now.
+
+## Key Features
+
+- **Digital wardrobe:** Add clothing items with photos, organize them in a 22-category taxonomy and create your own subcategories.
+- **AI photo analysis:** A vision model reads each item photo and fills in its details. If one model is busy or unavailable, the next one takes over automatically.
+- **Outfit engine:** Pick an occasion, lock the pieces you want to keep, and get three different ranked outfits with a score breakdown and suggested swaps. Outfits can be saved.
+- **Privacy first:** Location data is stripped from photos on the device before upload, photos are stored privately, and every user can only see their own data.
+- **Works offline:** The wardrobe stays available without a connection through a local cache.
+- **Admin panel:** Invitations, AI model settings, and daily and monthly usage limits are managed from the app itself.
+
+## Technologies Used
+
+- **Next.js 16** with the App Router, **TypeScript** and **Tailwind CSS 4**
+- **Supabase** for authentication and a Postgres database with row-level security
+- **next-intl** for Turkish and English, **Vitest** for unit tests
+- **GitHub Actions** that run lint, type checks, tests and a build on every change

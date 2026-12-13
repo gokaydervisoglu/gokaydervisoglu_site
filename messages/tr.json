@@ -192,8 +192,8 @@
         },
         {
           "year": "Şimdi",
-          "title": "UpdateFlow ve EasyQR'ı geliştiriyorum",
-          "sub": "Yazılım ürünleri",
+          "title": "Yazılım ürünleri geliştiriyorum",
+          "sub": "",
           "now": true
         }
       ]
@@ -235,14 +235,22 @@
     },
     "work": {
       "heading": "Projeler",
-      "subtitle": "Her biri kendini tanımlayan tek bir sayıyla altı mühendislik projesi.",
+      "subtitle": "Her biri kendini tanımlayan tek bir sayıyla mühendislik ve yazılım projeleri.",
       "filterLabel": "Projeleri filtrele",
       "filters": {
         "all": "Tümü",
         "ai": "Yapay Zekâ ve Görü",
-        "uav": "İHA ve Otonomi"
+        "uav": "İHA ve Otonomi",
+        "personal": "Kişisel projeler"
       },
       "projects": {
+        "updateflow": {
+          "title": "UpdateFlow",
+          "event": "Masaüstü uygulaması",
+          "metric": "v0.13.0",
+          "metricLabel": "Windows · Linux",
+          "desc": "Windows ve Debian tabanlı Linux için ücretsiz güncelleme yöneticisi: tek pencere, tek onay, her komut kayıtlı."
+        },
         "5g-localization-teknofest": {
           "title": "5G Konumlandırma Sistemi",
           "event": "TEKNOFEST 2025",
@@ -284,6 +292,27 @@
           "metric": "150 cm",
           "metricLabel": "kanat açıklığı",
           "desc": "150 cm kanat açıklığı, 4 kg altı, dümen kontrolü, ANSYS CFD analizi, ArduPilot ve Jetson Nano."
+        },
+        "ward": {
+          "title": "WARD",
+          "event": "Yapay zekâ stil uygulaması",
+          "metric": "PWA",
+          "metricLabel": "Geliştiriliyor",
+          "desc": "Gardırobu tanıyan stil asistanı: kıyafetleri fotoğraftan kataloglar, duruma göre üç sıralı kombin önerir."
+        },
+        "comic-book-collection-manager": {
+          "title": "Çizgi Roman Koleksiyon Yöneticisi",
+          "event": "Ders projesi",
+          "metric": "Java",
+          "metricLabel": "OOP",
+          "desc": "İstek listesi, takas ve etkinlik takibi olan, birim testli bir çizgi roman koleksiyonu uygulaması."
+        },
+        "sayzek-datathon-2024": {
+          "title": "SAYZEK 2024 Datathon",
+          "event": "AI-SEC-Raptor",
+          "metric": "İlk 10",
+          "metricLabel": "Finalist",
+          "desc": "Bina, yol kesişimi, halı saha ve siloyu tespit eden, her sınıf için ayrı YOLOv5 modelleri."
         }
       }
     }

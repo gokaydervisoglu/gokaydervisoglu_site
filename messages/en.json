@@ -192,8 +192,8 @@
         },
         {
           "year": "Now",
-          "title": "Building UpdateFlow & EasyQR",
-          "sub": "Software products",
+          "title": "Building software products",
+          "sub": "",
           "now": true
         }
       ]
@@ -235,14 +235,22 @@
     },
     "work": {
       "heading": "Projects",
-      "subtitle": "Six engineering projects, each with the one number that defines it.",
+      "subtitle": "Engineering and software projects, each with the one number that defines it.",
       "filterLabel": "Filter projects",
       "filters": {
         "all": "All",
         "ai": "AI & Vision",
-        "uav": "UAV & Autonomy"
+        "uav": "UAV & Autonomy",
+        "personal": "Personal projects"
       },
       "projects": {
+        "updateflow": {
+          "title": "UpdateFlow",
+          "event": "Desktop app",
+          "metric": "v0.13.0",
+          "metricLabel": "Windows · Linux",
+          "desc": "Free desktop update manager for Windows and Debian-based Linux: one window, one approval, every command logged."
+        },
         "5g-localization-teknofest": {
           "title": "5G Positioning System",
           "event": "TEKNOFEST 2025",
@@ -284,6 +292,27 @@
           "metric": "150 cm",
           "metricLabel": "wingspan",
           "desc": "150 cm wingspan, under 4 kg, rudder control, ANSYS CFD analysis, ArduPilot and Jetson Nano."
+        },
+        "ward": {
+          "title": "WARD",
+          "event": "AI styling app",
+          "metric": "PWA",
+          "metricLabel": "In development",
+          "desc": "Wardrobe-aware styling assistant: catalogs clothes from photos and suggests three ranked outfits for the occasion."
+        },
+        "comic-book-collection-manager": {
+          "title": "Comic Book Collection Manager",
+          "event": "Course project",
+          "metric": "Java",
+          "metricLabel": "OOP",
+          "desc": "Java app for cataloging a comic collection with wishlists, trades and events, built with unit tests."
+        },
+        "sayzek-datathon-2024": {
+          "title": "SAYZEK 2024 Datathon",
+          "event": "AI-SEC-Raptor",
+          "metric": "Top 10",
+          "metricLabel": "Finalist",
+          "desc": "YOLOv5 models that detect buildings, road intersections, football pitches and silos, one model per class."
         }
       }
     }

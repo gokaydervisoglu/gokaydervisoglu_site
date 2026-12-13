@@ -1,0 +1,40 @@
+---
+title: "UpdateFlow — Desktop Update Manager"
+publishedAt: "2026-12-01"
+summary: "A free desktop update manager for Windows and Debian-based Linux. It shows available updates in one window, installs the ones you pick in order with a single approval, and logs every command it runs."
+images: []
+team:
+  - name: "Gökay Dervişoğlu"
+    role: "Developer"
+    avatar: "/images/avatar.jpg"
+    linkedIn: "https://www.linkedin.com/in/gokaydervisoglu/"
+tags:
+  - "Tauri"
+  - "React"
+  - "Rust"
+  - "TypeScript"
+link: "https://getupdateflow.vercel.app/en/"
+---
+
+## Overview
+
+UpdateFlow is a free desktop update manager for Windows and Debian-based Linux. It shows available updates in one window, installs the ones you pick in order with a single approval, and logs every command it runs.
+
+## Key Features
+
+- **Windows:** App updates with WinGet (search, pin, skip, bulk update), one administrator prompt per queue, Windows Update results and GPU driver checks.
+- **Linux:** Desktop app, APT system package (security updates marked) and Snap updates, with one password prompt through polkit.
+- **Both platforms:** A live log that streams command output, the matching terminal command for every action, and diagnostics that save a JSON report.
+- **Developer Tools (Linux):** Node.js through NVM, global npm packages, Rust and Flutter, each with its own confirmation.
+
+## Technologies Used
+
+- **Tauri 2** with the system WebView instead of Electron
+- **React, TypeScript and Tailwind CSS** for the interface
+- **Rust** for the backend, with unit tests on Windows and Linux
+- **GitHub Actions** that build the Windows installer, `.deb` and AppImage and publish releases
+
+## Links
+
+- [Website](https://getupdateflow.vercel.app/en/)
+- [Source code on GitHub](https://github.com/gokaydervisoglu/update_flow)

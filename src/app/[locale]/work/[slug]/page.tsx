@@ -16,7 +16,7 @@ import { person } from "@/resources";
 import { formatDate } from "@/utils/formatDate";
 import { ScrollToHash, CustomMDX } from "@/components";
 import { Metadata } from "next";
-import { Projects } from "@/components/work/Projects";
+import { RelatedProjects } from "@/components/karma/RelatedProjects";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 
@@ -68,16 +68,35 @@ const getProjectIcon = (title: string): string => {
   const lowerTitle = title.toLowerCase();
   if (lowerTitle.includes("uav") || lowerTitle.includes("aerial") || lowerTitle.includes("iha"))
     return "rocket";
-  if (lowerTitle.includes("5g") || lowerTitle.includes("localization") || lowerTitle.includes("konumlandırma"))
+  if (
+    lowerTitle.includes("5g") ||
+    lowerTitle.includes("localization") ||
+    lowerTitle.includes("konumlandırma")
+  )
     return "globe";
-  if (lowerTitle.includes("turret") || lowerTitle.includes("defense") || lowerTitle.includes("taret"))
+  if (
+    lowerTitle.includes("turret") ||
+    lowerTitle.includes("defense") ||
+    lowerTitle.includes("taret")
+  )
     return "grid";
-  if (lowerTitle.includes("virtual") || lowerTitle.includes("clothing") || lowerTitle.includes("sanal"))
+  if (
+    lowerTitle.includes("virtual") ||
+    lowerTitle.includes("clothing") ||
+    lowerTitle.includes("sanal")
+  )
     return "person";
-  if (lowerTitle.includes("health") || lowerTitle.includes("monitoring") || lowerTitle.includes("arıza"))
+  if (
+    lowerTitle.includes("health") ||
+    lowerTitle.includes("monitoring") ||
+    lowerTitle.includes("arıza")
+  )
     return "document";
-  if (lowerTitle.includes("deepfake") || lowerTitle.includes("cingöz"))
-    return "grid";
+  if (lowerTitle.includes("deepfake") || lowerTitle.includes("cingöz")) return "grid";
+  if (lowerTitle.includes("updateflow")) return "recurrent";
+  if (lowerTitle.includes("ward")) return "person";
+  if (lowerTitle.includes("comic") || lowerTitle.includes("çizgi roman")) return "book";
+  if (lowerTitle.includes("sayzek") || lowerTitle.includes("datathon")) return "award";
   return "rocket";
 };
 
@@ -121,8 +140,7 @@ export default async function Project({
         datePublished={post.metadata.publishedAt}
         dateModified={post.metadata.publishedAt}
         image={
-          post.metadata.image ||
-          `/api/og/generate?title=${encodeURIComponent(post.metadata.title)}`
+          post.metadata.image || `/api/og/generate?title=${encodeURIComponent(post.metadata.title)}`
         }
         author={{
           name: person.name,
@@ -136,11 +154,7 @@ export default async function Project({
         </SmartLink>
 
         <Row padding="l" radius="full" background="brand-alpha-weak" marginTop="24">
-          <Icon
-            name={getProjectIcon(post.metadata.title)}
-            size="xl"
-            onBackground="brand-strong"
-          />
+          <Icon name={getProjectIcon(post.metadata.title)} size="xl" onBackground="brand-strong" />
         </Row>
 
         <Heading variant="display-strong-m" align="center" marginTop="16">
@@ -155,12 +169,12 @@ export default async function Project({
       <Column style={{ margin: "auto" }} as="article" maxWidth="xs">
         <CustomMDX source={post.content} />
       </Column>
-      <Column fillWidth gap="40" horizontal="center" marginTop="40">
+      <Column fillWidth gap="16" horizontal="center" marginTop="40">
         <Line maxWidth="40" />
-        <Heading as="h2" variant="heading-strong-xl" marginBottom="24">
+        <Heading as="h2" variant="heading-strong-xl" marginTop="24">
           {t("work.relatedProjects")}
         </Heading>
-        <Projects exclude={[post.slug]} range={[1, 2]} locale={locale} />
+        <RelatedProjects locale={locale} exclude={post.slug} />
       </Column>
       <ScrollToHash />
     </Column>

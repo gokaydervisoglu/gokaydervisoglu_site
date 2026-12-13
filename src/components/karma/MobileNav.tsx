@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition, type PointerEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useTheme } from "@once-ui-system/core";
 import { Link, routing, usePathname, useRouter } from "@/i18n/routing";
@@ -38,6 +38,45 @@ export function MobileNav() {
 
   const isActive = (path: string) => (path === "/" ? pathname === "/" : pathname.startsWith(path));
 
+  const visible = items.filter((item) => routes[item.path as keyof typeof routes]);
+  const routeIndex = visible.findIndex((item) => isActive(item.path));
+  // The highlight moves at once on tap or drag, before the new page has loaded.
+  const [selected, setSelected] = useState(routeIndex);
+  useEffect(() => setSelected(routeIndex), [routeIndex]);
+
+  const tabsRef = useRef<HTMLDivElement>(null);
+  const drag = useRef({ startX: 0, active: false, moved: false });
+
+  const indexAt = (clientX: number) => {
+    const box = tabsRef.current?.getBoundingClientRect();
+    if (!box) return -1;
+    const slot = box.width / visible.length;
+    return Math.min(visible.length - 1, Math.max(0, Math.floor((clientX - box.left) / slot)));
+  };
+
+  const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    drag.current = { startX: event.clientX, active: true, moved: false };
+  };
+
+  const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    const state = drag.current;
+    if (!state.active) return;
+    if (!state.moved && Math.abs(event.clientX - state.startX) > 8) {
+      state.moved = true;
+      tabsRef.current?.setPointerCapture(event.pointerId);
+    }
+    if (state.moved) setSelected(indexAt(event.clientX));
+  };
+
+  const onPointerUp = (event: PointerEvent<HTMLDivElement>) => {
+    const state = drag.current;
+    state.active = false;
+    if (!state.moved) return;
+    const index = indexAt(event.clientX);
+    if (index >= 0 && index !== routeIndex) router.push(visible[index].path);
+    else setSelected(routeIndex);
+  };
+
   const switchLanguage = () => {
     const index = routing.locales.indexOf(locale as Locale);
     const next = routing.locales[(index + 1) % routing.locales.length];
@@ -48,19 +87,46 @@ export function MobileNav() {
 
   return (
     <nav className={styles.mnav} aria-label={t("karma.nav.mobileMenu")}>
-      {items
-        .filter((item) => routes[item.path as keyof typeof routes])
-        .map((item) => (
+      <div
+        ref={tabsRef}
+        className={styles.tabs}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        onPointerCancel={() => {
+          drag.current.active = false;
+          setSelected(routeIndex);
+        }}
+        onClickCapture={(event) => {
+          // A drag ends on its own navigation, so the click that follows it is ignored.
+          if (drag.current.moved) {
+            event.preventDefault();
+            drag.current.moved = false;
+          }
+        }}
+      >
+        <span
+          className={styles.pill}
+          aria-hidden="true"
+          style={{
+            transform: `translateX(calc(${Math.max(selected, 0)} * (54px + 2px)))`,
+            opacity: selected < 0 ? 0 : 1,
+          }}
+        />
+        {visible.map((item, index) => (
           <Link
             key={item.path}
             href={item.path}
-            className={isActive(item.path) ? styles.on : undefined}
+            className={index === selected ? styles.on : undefined}
             aria-current={isActive(item.path) ? "page" : undefined}
+            onClick={() => setSelected(index)}
+            draggable={false}
           >
             <KIcon name={item.icon} size={18} />
             <span>{t(`nav.${item.key}`)}</span>
           </Link>
         ))}
+      </div>
       <span className={styles.sep} />
       {display.themeSwitcher && (
         <button

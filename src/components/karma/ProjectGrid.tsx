@@ -1,11 +1,11 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { Link } from "@/i18n/routing";
 import type { ProjectItem } from "./getProjectItems";
+import { ProjectCard } from "./ProjectCard";
 import styles from "./karma.module.scss";
 
-type Filter = "all" | "ai" | "uav";
+type Filter = "all" | "personal" | "ai" | "uav";
 
 export function ProjectGrid({
   projects,
@@ -21,7 +21,7 @@ export function ProjectGrid({
   const [filter, setFilter] = useState<Filter>("all");
   const count = (f: Filter) =>
     f === "all" ? projects.length : projects.filter((p) => p.category === f).length;
-  const filters = (["all", "ai", "uav"] as Filter[]).filter((f) => count(f) > 0);
+  const filters = (["all", "ai", "uav", "personal"] as Filter[]).filter((f) => count(f) > 0);
 
   return (
     <>
@@ -40,29 +40,7 @@ export function ProjectGrid({
         {projects
           .filter((p) => filter === "all" || p.category === filter)
           .map((project) => (
-            <Link
-              key={project.slug}
-              href={`/work/${project.slug}`}
-              className={`${styles.card} ${styles.pc}`}
-            >
-              <div className={styles.badge}>
-                <span className={styles.met}>{project.metric}</span>
-                <span className={styles.metl}>{project.metricLabel}</span>
-              </div>
-              <div className={styles.pbody}>
-                <p className={styles.pmeta}>
-                  {project.event ? `${project.event} · ` : ""}
-                  {project.date}
-                </p>
-                <h2>{project.title}</h2>
-                <p className={styles.pdesc}>{project.description}</p>
-                <div className={styles.ptags}>
-                  {project.tags.map((tag) => (
-                    <span key={tag}>{tag}</span>
-                  ))}
-                </div>
-              </div>
-            </Link>
+            <ProjectCard key={project.slug} project={project} />
           ))}
       </div>
     </>

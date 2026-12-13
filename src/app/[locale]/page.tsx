@@ -90,7 +90,7 @@ export default async function Home({
               <span className={styles.dot} />
               <div className={styles.tlYear}>{item.year}</div>
               <p className={styles.tlTitle}>{item.title}</p>
-              <p className={styles.tlSub}>{item.sub}</p>
+              {item.sub && <p className={styles.tlSub}>{item.sub}</p>}
             </li>
           ))}
         </ol>

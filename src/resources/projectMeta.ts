@@ -1,8 +1,12 @@
 // Category of each project, used by the filters on the Projects page.
 // Titles, badges and short descriptions live in messages/*.json under karma.work.projects.
-export type ProjectCategory = "ai" | "uav";
+export type ProjectCategory = "personal" | "ai" | "uav";
 
 export const projectCategories: Record<string, ProjectCategory> = {
+  updateflow: "personal",
+  ward: "personal",
+  "comic-book-collection-manager": "personal",
+  "sayzek-datathon-2024": "ai",
   "5g-localization-teknofest": "ai",
   "idef-2025-uav-health-monitoring": "uav",
   "autonomous-air-defense-turret": "ai",
