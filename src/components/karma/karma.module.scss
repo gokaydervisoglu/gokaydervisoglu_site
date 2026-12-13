@@ -391,29 +391,6 @@ $sm: 760px;
   width: 100%;
 }
 
-.stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  margin: 28px 0 8px;
-}
-
-.stat {
-  padding: 18px;
-
-  b {
-    display: block;
-    font-size: 30px;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
-  }
-
-  span {
-    font-size: 13px;
-    color: var(--k-muted);
-  }
-}
-
 .abody {
   display: grid;
   grid-template-columns: 180px minmax(0, 1fr);
@@ -916,20 +893,6 @@ a.achItem:hover {
 
   .pinfoSep {
     display: none;
-  }
-
-  .stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-    margin-top: 20px;
-  }
-
-  .stat {
-    padding: 14px;
-
-    b {
-      font-size: 24px;
-    }
   }
 
   .abody {

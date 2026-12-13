@@ -207,24 +207,6 @@
         "education": "Education",
         "skills": "Skills"
       },
-      "stats": [
-        {
-          "value": "4th",
-          "label": "TEKNOFEST 5G Positioning, in Turkey"
-        },
-        {
-          "value": "6",
-          "label": "engineering projects in AI and autonomy"
-        },
-        {
-          "value": "2",
-          "label": "industry internships: Turkcell, Kafein"
-        },
-        {
-          "value": "Top 10",
-          "label": "SAYZEK Datathon finalist"
-        }
-      ],
       "languages": [
         "Turkish (Native)",
         "English (B1)"

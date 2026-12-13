@@ -207,24 +207,6 @@
         "education": "Eğitim",
         "skills": "Beceriler"
       },
-      "stats": [
-        {
-          "value": "4.",
-          "label": "TEKNOFEST 5G Konumlandırma, Türkiye derecesi"
-        },
-        {
-          "value": "6",
-          "label": "yapay zekâ ve otonomi alanında mühendislik projesi"
-        },
-        {
-          "value": "2",
-          "label": "sektör stajı: Turkcell, Kafein"
-        },
-        {
-          "value": "İlk 10",
-          "label": "SAYZEK Datathon finalisti"
-        }
-      ],
       "languages": [
         "Türkçe (Ana dil)",
         "İngilizce (B1)"
