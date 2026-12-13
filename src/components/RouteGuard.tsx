@@ -1,60 +1,35 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { usePathname } from "@/i18n/routing";
 import { routes } from "@/resources";
-import { Flex, Spinner } from "@once-ui-system/core";
 import NotFound from "@/app/not-found";
 
 interface RouteGuardProps {
   children: React.ReactNode;
 }
 
-const RouteGuard: React.FC<RouteGuardProps> = ({ children }) => {
-  const pathname = usePathname();
-  const [isRouteEnabled, setIsRouteEnabled] = useState(false);
-  const [loading, setLoading] = useState(true);
+function checkRouteEnabled(pathname: string | null): boolean {
+  if (!pathname) return false;
 
-  useEffect(() => {
-    const performChecks = async () => {
-      setLoading(true);
-      setIsRouteEnabled(false);
-
-      const checkRouteEnabled = () => {
-        if (!pathname) return false;
-
-        if (pathname in routes) {
-          return routes[pathname as keyof typeof routes];
-        }
-
-        const dynamicRoutes = ["/blog", "/work"] as const;
-        for (const route of dynamicRoutes) {
-          if (pathname?.startsWith(route) && routes[route]) {
-            return true;
-          }
-        }
-
-        return false;
-      };
-
-      const routeEnabled = checkRouteEnabled();
-      setIsRouteEnabled(routeEnabled);
-
-      setLoading(false);
-    };
-
-    performChecks();
-  }, [pathname]);
-
-  if (loading) {
-    return (
-      <Flex fillWidth paddingY="128" horizontal="center">
-        <Spinner />
-      </Flex>
-    );
+  if (pathname in routes) {
+    return routes[pathname as keyof typeof routes];
   }
 
-  if (!isRouteEnabled) {
+  const dynamicRoutes = ["/blog", "/work"] as const;
+  for (const route of dynamicRoutes) {
+    if (pathname.startsWith(route) && routes[route]) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
+const RouteGuard: React.FC<RouteGuardProps> = ({ children }) => {
+  const pathname = usePathname();
+  // Decided during render (not in an effect) so that pages are rendered on the
+  // server and their content is in the initial HTML for search engines and link previews.
+  if (!checkRouteEnabled(pathname)) {
     return <NotFound />;
   }
 
