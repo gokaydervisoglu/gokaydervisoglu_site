@@ -999,16 +999,34 @@ a.achItem:hover {
     margin-top: 16px;
   }
 
+  /* On phones the strip sits across the top of the card, so a list of cards reads lighter */
   .pc {
     min-height: 0;
+    flex-direction: column;
+
+    &:hover .badge {
+      box-shadow: inset 0 -2px 0 var(--k-accent);
+    }
   }
 
   .badge {
-    flex-basis: 80px;
+    flex: none;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: baseline;
+    gap: 8px;
+    padding: 7px 14px;
+    text-align: left;
+    border-right: 0;
+    border-bottom: 1px solid var(--k-line);
   }
 
   .met {
-    font-size: 14px;
+    font-size: 13px;
+  }
+
+  .metl {
+    font-size: 11.5px;
   }
 
   .pbody {
