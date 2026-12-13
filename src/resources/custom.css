@@ -52,3 +52,38 @@
   --scheme-neutral-600-50: rgba(137,152,159,0.5);
   /*
 }*/
+/* Karma design tokens (light / dark) */
+:root,
+[data-theme="light"] {
+  --k-surface: #ffffff;
+  --k-card: #f6f6f6;
+  --k-fg: #111111;
+  --k-muted: #555555;
+  --k-body: #444444;
+  --k-line: #e8e8e8;
+  --k-line2: #dddddd;
+  --k-soft: #efefef;
+  --k-tile: #e3f6fa;
+  --k-accent: #0e7490;
+  --k-track: #cfe9ef;
+  --k-btn-bg: #111111;
+  --k-btn-fg: #ffffff;
+  --k-glow: rgba(34, 211, 238, 0.1);
+}
+
+[data-theme="dark"] {
+  --k-surface: #141414;
+  --k-card: #161616;
+  --k-fg: #f2f2f2;
+  --k-muted: #a3a3a3;
+  --k-body: #c8c8c8;
+  --k-line: #262626;
+  --k-line2: #353535;
+  --k-soft: #232323;
+  --k-tile: #0c2f37;
+  --k-accent: #22d3ee;
+  --k-track: #164e5a;
+  --k-btn-bg: #f2f2f2;
+  --k-btn-fg: #0a0a0a;
+  --k-glow: rgba(34, 211, 238, 0.16);
+}

@@ -151,5 +151,141 @@
   },
   "common": {
     "allRightsReserved": "All Rights Reserved"
+  },
+  "karma": {
+    "nav": {
+      "toggleTheme": "Toggle dark mode",
+      "switchLanguage": "Switch language",
+      "mobileMenu": "Mobile menu"
+    },
+    "home": {
+      "chip": "Computer Engineer · AI, test automation, systems",
+      "timelineTitle": "The path so far",
+      "fullStory": "Full story",
+      "recentProjects": "Recent projects",
+      "allProjects": "All {count} projects",
+      "timeline": [
+        {
+          "year": "2021",
+          "title": "Started Computer Engineering",
+          "sub": "Recep Tayyip Erdoğan University"
+        },
+        {
+          "year": "2024",
+          "title": "SAYZEK Datathon",
+          "sub": "Top 10 finalist"
+        },
+        {
+          "year": "2025",
+          "title": "TEKNOFEST · IDEF · TÜBİTAK",
+          "sub": "4th in Turkey, UAV fault detection, 2209-A grant"
+        },
+        {
+          "year": "2025",
+          "title": "Kafein",
+          "sub": "Cyber Security Intern"
+        },
+        {
+          "year": "2026",
+          "title": "Turkcell",
+          "sub": "Software Test Intern"
+        },
+        {
+          "year": "Now",
+          "title": "Building UpdateFlow & EasyQR",
+          "sub": "Software products",
+          "now": true
+        }
+      ]
+    },
+    "about": {
+      "eyebrow": "Computer Engineer · Trabzon, Turkey",
+      "sections": "Sections",
+      "nav": {
+        "experience": "Experience",
+        "achievements": "Achievements",
+        "education": "Education",
+        "skills": "Skills"
+      },
+      "stats": [
+        {
+          "value": "4th",
+          "label": "TEKNOFEST 5G Positioning, in Turkey"
+        },
+        {
+          "value": "6",
+          "label": "engineering projects in AI and autonomy"
+        },
+        {
+          "value": "2",
+          "label": "industry internships: Turkcell, Kafein"
+        },
+        {
+          "value": "Top 10",
+          "label": "SAYZEK Datathon finalist"
+        }
+      ],
+      "languages": [
+        "Turkish (Native)",
+        "English (B1)"
+      ],
+      "degree": "Bachelor's Degree, Computer Engineering · Rize, Turkey",
+      "gpa": "3.05",
+      "years": "2021 – 2026"
+    },
+    "work": {
+      "heading": "Projects",
+      "subtitle": "Six engineering projects, each with the one number that defines it.",
+      "filterLabel": "Filter projects",
+      "filters": {
+        "all": "All",
+        "ai": "AI & Vision",
+        "uav": "UAV & Autonomy"
+      },
+      "projects": {
+        "5g-localization-teknofest": {
+          "title": "5G Positioning System",
+          "event": "TEKNOFEST 2025",
+          "metric": "4th",
+          "metricLabel": "in Turkey",
+          "desc": "Ranked 4th nationally with the AI2X Team. Kalman filter–based hybrid localization using 5G RSRP and SINR data, with errors of about 5–150 m."
+        },
+        "idef-2025-uav-health-monitoring": {
+          "title": "UAV Fault Detection System",
+          "event": "IDEF 2025",
+          "metric": "Real-time",
+          "metricLabel": "multi-sensor",
+          "desc": "AI-based real-time fault detection and predictive maintenance for UAVs using multi-sensor flight data."
+        },
+        "autonomous-air-defense-turret": {
+          "title": "Autonomous Targeting Turret System",
+          "event": "Real-Time Object Detection",
+          "metric": "YOLOv8",
+          "metricLabel": "on Jetson Nano",
+          "desc": "Real-time object detection with YOLOv8, onboard inference on Jetson Nano and servo-based targeting."
+        },
+        "cingoz-deepfake-detection": {
+          "title": "CİNGÖZ — Deepfake Detection System",
+          "event": "Deepfake Detection",
+          "metric": "StyleGAN3",
+          "metricLabel": "blink analysis",
+          "desc": "StyleGAN3-based fake face generation combined with micro facial movement and blink analysis."
+        },
+        "virtual-clothing-fitting-tubitak": {
+          "title": "Virtual Clothing Fitting System",
+          "event": "TÜBİTAK 2209-A",
+          "metric": "2209-A",
+          "metricLabel": "research grant",
+          "desc": "Real-time virtual try-on built with OpenCV and Python."
+        },
+        "international-uav-project": {
+          "title": "Fixed-Wing UAV — Autonomous Flight System",
+          "event": "Autonomous Flight",
+          "metric": "150 cm",
+          "metricLabel": "wingspan",
+          "desc": "150 cm wingspan, under 4 kg, rudder control, ANSYS CFD analysis, ArduPilot and Jetson Nano."
+        }
+      }
+    }
   }
 }

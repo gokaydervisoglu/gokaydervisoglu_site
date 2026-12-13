@@ -1,8 +1,10 @@
-import { Column, Heading, Meta, Schema } from "@once-ui-system/core";
+import { Meta, Schema } from "@once-ui-system/core";
 import { baseURL, renderContent } from "@/resources";
 import { person } from "@/resources";
-import { Projects } from "@/components/work/Projects";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getProjectItems } from "@/components/karma/getProjectItems";
+import { ProjectGrid } from "@/components/karma/ProjectGrid";
+import styles from "@/components/karma/karma.module.scss";
 
 export async function generateMetadata({
   params,
@@ -32,9 +34,10 @@ export default async function Work({
 
   const t = await getTranslations({ locale });
   const { work, about } = renderContent(t);
+  const projects = getProjectItems(locale, t);
 
   return (
-    <Column maxWidth="m" paddingTop="24">
+    <main className={styles.wrap}>
       <Schema
         as="webPage"
         baseURL={baseURL}
@@ -48,10 +51,22 @@ export default async function Work({
           image: `${baseURL}${person.avatar}`,
         }}
       />
-      <Heading marginBottom="l" variant="heading-strong-xl" align="center">
-        {work.title}
-      </Heading>
-      <Projects locale={locale} />
-    </Column>
+      <ProjectGrid
+        projects={projects}
+        filterLabel={t("karma.work.filterLabel")}
+        labels={{
+          all: t("karma.work.filters.all"),
+          ai: t("karma.work.filters.ai"),
+          uav: t("karma.work.filters.uav"),
+        }}
+      >
+        <div className={styles.workTitle}>
+          <h1>{t("karma.work.heading")}</h1>
+          <p className={styles.muted} style={{ fontSize: 16 }}>
+            {t("karma.work.subtitle")}
+          </p>
+        </div>
+      </ProjectGrid>
+    </main>
   );
 }

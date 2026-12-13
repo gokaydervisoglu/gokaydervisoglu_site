@@ -1,0 +1,77 @@
+@use "../breakpoints.scss" as breakpoints;
+
+.mnav {
+  display: none;
+}
+
+@media (max-width: breakpoints.$s) {
+  .mnav {
+    display: flex;
+    position: fixed;
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50%);
+    z-index: 50;
+    align-items: center;
+    gap: 2px;
+    padding: 5px;
+    border: 1px solid var(--k-line);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--k-surface) 86%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+    font-family: var(--font-body);
+
+    a,
+    button {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      width: 54px;
+      height: 50px;
+      border-radius: 999px;
+      border: 0;
+      background: transparent;
+      color: var(--k-muted);
+      font: inherit;
+      font-size: 10.5px;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 0;
+      text-decoration: none;
+    }
+
+    a span {
+      max-width: 54px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    a.on {
+      color: var(--k-fg);
+      background: var(--k-soft);
+    }
+
+    button:disabled {
+      opacity: 0.6;
+    }
+  }
+
+  .sep {
+    width: 1px;
+    height: 26px;
+    background: var(--k-line);
+    margin: 0 3px;
+  }
+
+  .lang {
+    width: 44px !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    color: var(--k-fg) !important;
+  }
+}

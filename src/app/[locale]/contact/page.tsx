@@ -1,23 +1,16 @@
 "use client";
+/* eslint-disable @next/next/no-img-element */
 
 import { useState } from "react";
-import {
-  Column,
-  Heading,
-  Icon,
-  Text,
-  Row,
-  Card,
-  Button,
-  Input,
-  Textarea,
-} from "@once-ui-system/core";
 import { person, social } from "@/resources";
 import styles from "@/app/[locale]/contact/contact.module.scss";
+import k from "@/components/karma/karma.module.scss";
+import { KIcon } from "@/components/karma/Icons";
 import { useTranslations } from "next-intl";
 
 export default function Contact() {
   const t = useTranslations("contact");
+  const tk = useTranslations("karma");
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -74,159 +67,104 @@ export default function Contact() {
   const linkedinLink = social.find((s) => s.name === "LinkedIn")?.link || "";
   const githubLink = social.find((s) => s.name === "GitHub")?.link || "";
 
+  const items = [
+    { icon: "mail", label: t("email"), value: person.email, href: `mailto:${person.email}` },
+    { icon: "linkedin", label: t("linkedin"), value: t("linkedinDesc"), href: linkedinLink },
+    { icon: "github", label: t("github"), value: t("githubDesc"), href: githubLink },
+    { icon: "pin", label: t("location"), value: t("locationValue") },
+  ];
+
   return (
-    <Column maxWidth="l" fillWidth gap="xl" horizontal="center" paddingY="xl">
-      <Column maxWidth="s" horizontal="center" align="center" gap="m">
-        <Heading variant="display-strong-l">{t("heading")}</Heading>
-        <Text variant="body-default-l" onBackground="neutral-weak" align="center">
-          {t("subtitle")}
-        </Text>
-      </Column>
+    <main className={k.wrap}>
+      <div className={k.contact}>
+        <section className={k.contactInfo}>
+          <div className={k.idrow} style={{ gap: 14 }}>
+            <img className={k.contactAvatar} src={person.avatar} alt={person.name} />
+            <div>
+              <p style={{ fontWeight: 600 }}>{person.name}</p>
+              <p className={k.muted} style={{ fontSize: 14 }}>
+                {tk("about.eyebrow")}
+              </p>
+            </div>
+          </div>
+          <h1>{t("heading")}</h1>
+          <p className={k.muted} style={{ fontSize: 17, lineHeight: 1.6 }}>
+            {t("subtitle")}
+          </p>
+          <ol className={k.ctl}>
+            {items.map((item) => {
+              const body = (
+                <>
+                  <span>{item.label}</span>
+                  <span>{item.value}</span>
+                </>
+              );
+              const external = item.href?.startsWith("http");
+              return (
+                <li key={item.label}>
+                  <span className={k.tile}>
+                    <KIcon name={item.icon} size={18} />
+                  </span>
+                  {item.href ? (
+                    <a
+                      className={k.ctlItem}
+                      href={item.href}
+                      target={external ? "_blank" : undefined}
+                      rel={external ? "noopener noreferrer" : undefined}
+                    >
+                      {body}
+                    </a>
+                  ) : (
+                    <div className={k.ctlItem}>{body}</div>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+        </section>
 
-      <Row fillWidth gap="xl" horizontal="center" className={styles.contactRow}>
-        <Column gap="m" className={styles.contactColumn}>
-          <Card
-            className={styles.contactCard}
-            padding="l"
-            radius="l"
-            border="neutral-alpha-weak"
-          >
-            <Row gap="m" vertical="center">
-              <div className={styles.iconWrapper}>
-                <Icon name="email" size="l" onBackground="brand-strong" />
-              </div>
-              <Column gap="4">
-                <Text variant="label-strong-m">{t("email")}</Text>
-                <Text variant="body-default-s" onBackground="neutral-weak">
-                  {person.email}
-                </Text>
-              </Column>
-            </Row>
-          </Card>
+        <form onSubmit={handleSubmit} className={`${k.card} ${k.form}`} noValidate>
+          <h2>{t("sendMessage")}</h2>
+          <label>
+            {t("nameLabel")}
+            <input
+              id="name"
+              name="name"
+              type="text"
+              value={formData.name}
+              onChange={handleChange}
+              placeholder={t("namePlaceholder")}
+            />
+          </label>
+          <label>
+            {t("emailLabel")}
+            <input
+              id="email"
+              name="email"
+              type="email"
+              value={formData.email}
+              onChange={handleChange}
+              placeholder={t("emailPlaceholder")}
+            />
+          </label>
+          <label>
+            {t("messageLabel")}
+            <textarea
+              id="message"
+              name="message"
+              value={formData.message}
+              onChange={handleChange}
+              placeholder={t("messagePlaceholder")}
+              rows={5}
+            />
+          </label>
+          <button type="submit" className={`${k.btn} ${k.btnPri}`}>
+            <KIcon name="send" /> {t("sendButton")}
+          </button>
+        </form>
+      </div>
 
-          <Card
-            className={styles.contactCard}
-            padding="l"
-            radius="l"
-            border="neutral-alpha-weak"
-          >
-            <Row gap="m" vertical="center">
-              <div className={styles.iconWrapper}>
-                <Icon name="globe" size="l" onBackground="brand-strong" />
-              </div>
-              <Column gap="4">
-                <Text variant="label-strong-m">{t("location")}</Text>
-                <Text variant="body-default-s" onBackground="neutral-weak">
-                  {t("locationValue")}
-                </Text>
-              </Column>
-            </Row>
-          </Card>
-
-          <Card
-            className={styles.contactCard}
-            padding="l"
-            radius="l"
-            border="neutral-alpha-weak"
-            href={linkedinLink}
-          >
-            <Row gap="m" vertical="center">
-              <div className={styles.iconWrapper}>
-                <Icon name="linkedin" size="l" onBackground="brand-strong" />
-              </div>
-              <Column gap="4">
-                <Text variant="label-strong-m">{t("linkedin")}</Text>
-                <Text variant="body-default-s" onBackground="neutral-weak">
-                  {t("linkedinDesc")}
-                </Text>
-              </Column>
-            </Row>
-          </Card>
-
-          <Card
-            className={styles.contactCard}
-            padding="l"
-            radius="l"
-            border="neutral-alpha-weak"
-            href={githubLink}
-          >
-            <Row gap="m" vertical="center">
-              <div className={styles.iconWrapper}>
-                <Icon name="github" size="l" onBackground="brand-strong" />
-              </div>
-              <Column gap="4">
-                <Text variant="label-strong-m">{t("github")}</Text>
-                <Text variant="body-default-s" onBackground="neutral-weak">
-                  {t("githubDesc")}
-                </Text>
-              </Column>
-            </Row>
-          </Card>
-        </Column>
-
-        <Card
-          className={styles.formCard}
-          padding="xl"
-          radius="l"
-          border="neutral-alpha-weak"
-        >
-          <Column gap="l" fillHeight className={styles.formContent}>
-            <Heading variant="heading-strong-l">{t("sendMessage")}</Heading>
-            <form onSubmit={handleSubmit} className={styles.form}>
-              <Column gap="m" fillHeight>
-                <Column gap="8">
-                  <Text variant="label-default-s">{t("nameLabel")}</Text>
-                  <Input
-                    id="name"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    placeholder={t("namePlaceholder")}
-                  />
-                </Column>
-
-                <Column gap="8">
-                  <Text variant="label-default-s">{t("emailLabel")}</Text>
-                  <Input
-                    id="email"
-                    name="email"
-                    type="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    placeholder={t("emailPlaceholder")}
-                  />
-                </Column>
-
-                <Column gap="8">
-                  <Text variant="label-default-s">{t("messageLabel")}</Text>
-                  <Textarea
-                    id="message"
-                    name="message"
-                    value={formData.message}
-                    onChange={handleChange}
-                    placeholder={t("messagePlaceholder")}
-                    rows={5}
-                  />
-                </Column>
-
-                <Button
-                  type="submit"
-                  variant="primary"
-                  size="l"
-                  fillWidth
-                  suffixIcon="arrowRight"
-                >
-                  {t("sendButton")}
-                </Button>
-              </Column>
-            </form>
-          </Column>
-        </Card>
-      </Row>
-
-      {toast && (
-        <div className={`${styles.toast} ${styles[toast.type]}`}>{toast.message}</div>
-      )}
-    </Column>
+      {toast && <div className={`${styles.toast} ${styles[toast.type]}`}>{toast.message}</div>}
+    </main>
   );
 }

@@ -11,6 +11,7 @@ import type { Locale } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
 import { ThemeToggle } from "./ThemeToggle";
 import styles from "./Header.module.scss";
+import { MobileNav } from "./karma/MobileNav";
 
 type TimeDisplayProps = {
   timeZone: string;
@@ -95,7 +96,10 @@ export const Header = () => {
         zIndex={9}
       />
 
-      {/* Mobile language switcher - fixed side card */}
+      {/* Mobile: floating bottom menu (pages, theme, language) */}
+      <MobileNav />
+
+      {/* Mobile language switcher - fixed side card (replaced by MobileNav, hidden on mobile) */}
       {routing.locales.length > 1 && (
         <button
           onClick={() => {
