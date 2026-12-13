@@ -1,0 +1,36 @@
+---
+title: "WARD — Kişisel Yapay Zekâ Stil Uygulaması"
+publishedAt: "2026-12-06"
+summary: "Gardırobunuzu tanıyan, iPhone öncelikli bir web uygulaması: kıyafetlerinizi fotoğraftan kataloglar ve duruma göre sıralanmış kombinler önerir. Geliştirme aşamasında, şimdilik davetle kullanılıyor."
+images: []
+team:
+  - name: "Gökay Dervişoğlu"
+    role: "Geliştirici"
+    avatar: "/images/avatar.jpg"
+    linkedIn: "https://www.linkedin.com/in/gokaydervisoglu/"
+tags:
+  - "Next.js"
+  - "Supabase"
+  - "TypeScript"
+  - "Yapay Zekâ"
+---
+
+## Genel Bakış
+
+WARD, gardırobunuzu tanıyan kişisel bir stil asistanıdır. Ana ekrana kurulabilen, iPhone öncelikli bir progresif web uygulaması olarak geliştiriliyor; varsayılan dili Türkçe, İngilizce de destekleniyor. Proje aktif geliştirme aşamasında ve şimdilik davetle kullanılıyor.
+
+## Temel Özellikler
+
+- **Dijital gardırop:** Kıyafetleri fotoğraflarıyla ekleme, 22 kategorilik bir sınıflandırmayla düzenleme ve kendi alt kategorilerini oluşturma.
+- **Yapay zekâ ile fotoğraf analizi:** Bir görüntü modeli her parçanın fotoğrafını okuyup bilgilerini doldurur. Bir model meşgulse ya da yanıt vermiyorsa sıradaki model otomatik devreye girer.
+- **Kombin motoru:** Bir durum seçip korumak istediğiniz parçaları sabitlediğinizde, puan dökümü ve değişiklik önerileriyle birlikte üç farklı, sıralanmış kombin sunar. Kombinler kaydedilebilir.
+- **Önce gizlilik:** Fotoğraflardaki konum bilgisi yüklemeden önce cihazda silinir, fotoğraflar gizli tutulur ve her kullanıcı yalnızca kendi verisini görür.
+- **Çevrimdışı çalışma:** Gardırop, yerel önbellek sayesinde bağlantı olmadan da açılır.
+- **Yönetim paneli:** Davetler, yapay zekâ modeli ayarları ve günlük/aylık kullanım sınırları uygulamanın içinden yönetilir.
+
+## Kullanılan Teknolojiler
+
+- App Router ile **Next.js 16**, **TypeScript** ve **Tailwind CSS 4**
+- Kimlik doğrulama ve satır düzeyinde güvenlikli Postgres veritabanı için **Supabase**
+- Türkçe ve İngilizce için **next-intl**, birim testleri için **Vitest**
+- Her değişiklikte lint, tip kontrolü, test ve derleme çalıştıran **GitHub Actions**

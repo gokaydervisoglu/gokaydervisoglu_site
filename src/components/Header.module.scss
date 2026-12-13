@@ -30,9 +30,9 @@
 }
 
 @media (max-width: breakpoints.$s) {
+    /* The top header is replaced by MobileNav on small screens */
     .position {
-        top: auto;
-        bottom: var(--static-space-24);
+        display: none !important;
     }
 
     .mask {
@@ -41,7 +41,7 @@
     }
 
     .mobileLangButton {
-        display: flex !important;
+        display: none !important;
         top: auto !important;
         bottom: calc(var(--static-space-24) + 76px) !important;
         min-width: 52px !important;

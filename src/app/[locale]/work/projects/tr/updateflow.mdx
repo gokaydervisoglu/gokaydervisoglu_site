@@ -1,0 +1,40 @@
+---
+title: "UpdateFlow — Masaüstü Güncelleme Yöneticisi"
+publishedAt: "2026-12-01"
+summary: "Windows ve Debian tabanlı Linux için ücretsiz bir masaüstü güncelleme yöneticisi. Bekleyen güncellemeleri tek pencerede gösterir, seçtiklerinizi tek izinle sırayla kurar ve çalıştırdığı her komutu günlüğe yazar."
+images: []
+team:
+  - name: "Gökay Dervişoğlu"
+    role: "Geliştirici"
+    avatar: "/images/avatar.jpg"
+    linkedIn: "https://www.linkedin.com/in/gokaydervisoglu/"
+tags:
+  - "Tauri"
+  - "React"
+  - "Rust"
+  - "TypeScript"
+link: "https://getupdateflow.vercel.app/tr/"
+---
+
+## Genel Bakış
+
+UpdateFlow, Windows ve Debian tabanlı Linux için ücretsiz bir masaüstü güncelleme yöneticisidir. Bekleyen güncellemeleri tek pencerede gösterir, seçtiklerinizi tek izinle sırayla kurar ve çalıştırdığı her komutu günlüğe yazar.
+
+## Temel Özellikler
+
+- **Windows:** WinGet ile uygulama güncellemeleri (arama, sabitleme, atlama, toplu güncelleme), kuyruk başına tek yönetici izni, Windows Update sonuçları ve ekran kartı sürücü kontrolü.
+- **Linux:** Masaüstü uygulamaları, APT sistem paketleri (güvenlik güncellemeleri işaretli) ve Snap güncellemeleri; polkit üzerinden tek parola sorusu.
+- **İki platformda da:** Komut çıktısını anlık gösteren günlük, her işlem için karşılık gelen terminal komutu ve JSON raporu kaydeden tanılama.
+- **Geliştirici Araçları (Linux):** NVM ile Node.js, global npm paketleri, Rust ve Flutter; her biri ayrı onayla.
+
+## Kullanılan Teknolojiler
+
+- Electron yerine sistemin WebView'ini kullanan **Tauri 2**
+- Arayüz için **React, TypeScript ve Tailwind CSS**
+- Windows ve Linux'ta birim testleri olan **Rust** arka uç
+- Windows kurulum dosyasını, `.deb` ve AppImage paketlerini derleyip yayımlayan **GitHub Actions**
+
+## Bağlantılar
+
+- [Web sitesi](https://getupdateflow.vercel.app/tr/)
+- [GitHub'daki kaynak kodu](https://github.com/gokaydervisoglu/update_flow)

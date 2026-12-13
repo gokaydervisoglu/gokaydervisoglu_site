@@ -1,0 +1,128 @@
+@use "../breakpoints.scss" as breakpoints;
+
+.mnav {
+  display: none;
+}
+
+@media (max-width: breakpoints.$s) {
+  .mnav {
+    display: flex;
+    position: fixed;
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50%);
+    max-width: calc(100vw - 16px);
+    z-index: 50;
+    align-items: center;
+    gap: 2px;
+    padding: 5px;
+    border: 1px solid var(--k-line);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--k-surface) 86%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+    font-family: var(--font-body);
+
+    a,
+    button {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      width: 54px;
+      height: 50px;
+      border-radius: 999px;
+      border: 0;
+      background: transparent;
+      color: var(--k-muted);
+      font: inherit;
+      font-size: 10.5px;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 0;
+      text-decoration: none;
+    }
+
+    a span {
+      max-width: 54px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    a {
+      position: relative;
+      z-index: 1;
+      transition:
+        color 0.25s ease,
+        transform 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    a:active {
+      transform: scale(0.94);
+    }
+
+    a.on {
+      color: var(--k-fg);
+    }
+
+    button:disabled {
+      opacity: 0.6;
+    }
+  }
+
+  .tabs {
+    position: relative;
+    display: flex;
+    gap: 2px;
+    touch-action: pan-y;
+  }
+
+  /* The highlight behind the selected tab. It slides with a slight overshoot, like the iOS tab bar. */
+  .pill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 54px;
+    height: 50px;
+    border-radius: 999px;
+    background: var(--k-soft);
+    box-shadow: inset 0 0 0 1px var(--k-line);
+    pointer-events: none;
+    transition:
+      transform 0.45s cubic-bezier(0.34, 1.4, 0.5, 1),
+      opacity 0.2s ease;
+    will-change: transform;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pill,
+    .mnav a {
+      transition: none;
+    }
+
+    .mnav a:active {
+      transform: none;
+    }
+  }
+
+  .sep {
+    width: 1px;
+    height: 26px;
+    background: var(--k-line);
+    margin: 0 3px;
+  }
+
+  .lang {
+    width: 44px !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    color: var(--k-fg) !important;
+  }
+}

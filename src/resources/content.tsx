@@ -97,10 +97,9 @@ const about: About = {
     title: "Introduction",
     description: (
       <>
-        Computer Engineer with hands-on experience in software development and system design.
-        Worked on web services, backend systems, software testing processes, and system
-        integration. Developed various engineering projects in artificial intelligence and computer
-        vision.
+        Computer Engineer with hands-on experience in software development and system design. Worked
+        on web services, backend systems, software testing processes, and system integration.
+        Developed various engineering projects in artificial intelligence and computer vision.
       </>
     ),
   },
@@ -116,7 +115,9 @@ const about: About = {
         achievements: [
           <>Developed and improved UI test automation scenarios using Selenium and Playwright.</>,
           <>Performed REST API testing, defect verification, and regression testing.</>,
-          <>Contributed to the test automation infrastructure using Git, Jira, and CI/CD processes.</>,
+          <>
+            Contributed to the test automation infrastructure using Git, Jira, and CI/CD processes.
+          </>,
         ],
         images: [],
       },
@@ -170,6 +171,7 @@ const about: About = {
         title: "SAYZEK Datathon",
         description: "Top 10 Finalist",
         year: "2024",
+        link: "/work/sayzek-datathon-2024",
       },
       {
         title: "IDEF Presentation",

@@ -151,5 +151,170 @@
   },
   "common": {
     "allRightsReserved": "Tüm Hakları Saklıdır"
+  },
+  "karma": {
+    "nav": {
+      "toggleTheme": "Koyu modu değiştir",
+      "switchLanguage": "Dili değiştir",
+      "mobileMenu": "Mobil menü"
+    },
+    "home": {
+      "chip": "Bilgisayar Mühendisi · Yapay zekâ, test otomasyonu, sistemler",
+      "timelineTitle": "Şimdiye kadarki yol",
+      "fullStory": "Tüm hikâye",
+      "recentProjects": "Son projeler",
+      "allProjects": "Tüm projeler ({count})",
+      "timeline": [
+        {
+          "year": "2021",
+          "title": "Bilgisayar Mühendisliğine başladım",
+          "sub": "Recep Tayyip Erdoğan Üniversitesi"
+        },
+        {
+          "year": "2024",
+          "title": "SAYZEK Datathon",
+          "sub": "İlk 10 finalist"
+        },
+        {
+          "year": "2025",
+          "title": "TEKNOFEST · IDEF · TÜBİTAK",
+          "sub": "Türkiye 4.'lüğü, İHA arıza tespiti, 2209-A desteği"
+        },
+        {
+          "year": "2025",
+          "title": "Kafein",
+          "sub": "Siber Güvenlik Stajyeri"
+        },
+        {
+          "year": "2026",
+          "title": "Turkcell",
+          "sub": "Yazılım Test Stajyeri"
+        },
+        {
+          "year": "Şimdi",
+          "title": "Yazılım ürünleri geliştiriyorum",
+          "sub": "",
+          "now": true
+        }
+      ]
+    },
+    "about": {
+      "eyebrow": "Bilgisayar Mühendisi · Trabzon, Türkiye",
+      "sections": "Bölümler",
+      "nav": {
+        "experience": "Deneyim",
+        "achievements": "Başarılar",
+        "education": "Eğitim",
+        "skills": "Beceriler"
+      },
+      "stats": [
+        {
+          "value": "4.",
+          "label": "TEKNOFEST 5G Konumlandırma, Türkiye derecesi"
+        },
+        {
+          "value": "6",
+          "label": "yapay zekâ ve otonomi alanında mühendislik projesi"
+        },
+        {
+          "value": "2",
+          "label": "sektör stajı: Turkcell, Kafein"
+        },
+        {
+          "value": "İlk 10",
+          "label": "SAYZEK Datathon finalisti"
+        }
+      ],
+      "languages": [
+        "Türkçe (Ana dil)",
+        "İngilizce (B1)"
+      ],
+      "degree": "Lisans, Bilgisayar Mühendisliği · Rize, Türkiye",
+      "gpa": "3.05",
+      "years": "2021 – 2026"
+    },
+    "work": {
+      "heading": "Projeler",
+      "subtitle": "Her biri kendini tanımlayan tek bir sayıyla mühendislik ve yazılım projeleri.",
+      "filterLabel": "Projeleri filtrele",
+      "filters": {
+        "all": "Tümü",
+        "ai": "Yapay Zekâ ve Görü",
+        "uav": "İHA ve Otonomi",
+        "personal": "Kişisel projeler"
+      },
+      "projects": {
+        "updateflow": {
+          "title": "UpdateFlow",
+          "event": "Masaüstü uygulaması",
+          "metric": "v0.13.0",
+          "metricLabel": "Windows · Linux",
+          "desc": "Windows ve Debian tabanlı Linux için ücretsiz güncelleme yöneticisi: tek pencere, tek onay, her komut kayıtlı."
+        },
+        "5g-localization-teknofest": {
+          "title": "5G Konumlandırma Sistemi",
+          "event": "TEKNOFEST 2025",
+          "metric": "4.",
+          "metricLabel": "Türkiye derecesi",
+          "desc": "AI2X Takımı ile Türkiye 4.'sü. 5G RSRP ve SINR verileriyle Kalman filtresi tabanlı hibrit konumlandırma; hata yaklaşık 5–150 m."
+        },
+        "idef-2025-uav-health-monitoring": {
+          "title": "İHA Arıza Tespit Sistemi",
+          "event": "IDEF 2025",
+          "metric": "Gerçek zamanlı",
+          "metricLabel": "çoklu sensör",
+          "desc": "Çoklu sensör uçuş verisiyle İHA'lar için yapay zekâ tabanlı gerçek zamanlı arıza tespiti ve kestirimci bakım."
+        },
+        "autonomous-air-defense-turret": {
+          "title": "Otonom Hedefleme Taret Sistemi",
+          "event": "Gerçek Zamanlı Nesne Tespiti",
+          "metric": "YOLOv8",
+          "metricLabel": "Jetson Nano üzerinde",
+          "desc": "YOLOv8 ile gerçek zamanlı nesne tespiti, Jetson Nano üzerinde çıkarım ve servo tabanlı hedefleme."
+        },
+        "cingoz-deepfake-detection": {
+          "title": "CİNGÖZ — Deepfake Tespit Sistemi",
+          "event": "Deepfake Tespiti",
+          "metric": "StyleGAN3",
+          "metricLabel": "göz kırpma analizi",
+          "desc": "StyleGAN3 tabanlı sahte yüz üretimi, mikro yüz hareketi ve göz kırpma analiziyle birleştirildi."
+        },
+        "virtual-clothing-fitting-tubitak": {
+          "title": "Sanal Kıyafet Deneme Sistemi",
+          "event": "TÜBİTAK 2209-A",
+          "metric": "2209-A",
+          "metricLabel": "araştırma desteği",
+          "desc": "OpenCV ve Python ile gerçek zamanlı sanal kıyafet deneme."
+        },
+        "international-uav-project": {
+          "title": "Sabit Kanatlı İHA — Otonom Uçuş Sistemi",
+          "event": "Otonom Uçuş",
+          "metric": "150 cm",
+          "metricLabel": "kanat açıklığı",
+          "desc": "150 cm kanat açıklığı, 4 kg altı, dümen kontrolü, ANSYS CFD analizi, ArduPilot ve Jetson Nano."
+        },
+        "ward": {
+          "title": "WARD",
+          "event": "Yapay zekâ stil uygulaması",
+          "metric": "PWA",
+          "metricLabel": "Geliştiriliyor",
+          "desc": "Gardırobu tanıyan stil asistanı: kıyafetleri fotoğraftan kataloglar, duruma göre üç sıralı kombin önerir."
+        },
+        "comic-book-collection-manager": {
+          "title": "Çizgi Roman Koleksiyon Yöneticisi",
+          "event": "Ders projesi",
+          "metric": "Java",
+          "metricLabel": "OOP",
+          "desc": "İstek listesi, takas ve etkinlik takibi olan, birim testli bir çizgi roman koleksiyonu uygulaması."
+        },
+        "sayzek-datathon-2024": {
+          "title": "SAYZEK 2024 Datathon",
+          "event": "AI-SEC-Raptor",
+          "metric": "İlk 10",
+          "metricLabel": "Finalist",
+          "desc": "Bina, yol kesişimi, halı saha ve siloyu tespit eden, her sınıf için ayrı YOLOv5 modelleri."
+        }
+      }
+    }
   }
 }
