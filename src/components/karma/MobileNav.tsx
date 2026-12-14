@@ -6,6 +6,8 @@ import { useTheme } from "@once-ui-system/core";
 import { Link, routing, usePathname, useRouter } from "@/i18n/routing";
 import type { Locale } from "@/i18n/routing";
 import { routes, display } from "@/resources";
+import { GlassLens } from "@/components/liquid-glass/glass-lens";
+import { useGlassAllowed } from "@/lib/ui/glass-prefs";
 import { KIcon } from "./Icons";
 import styles from "./MobileNav.module.scss";
 
@@ -24,6 +26,9 @@ export function MobileNav() {
   const [isPending, startTransition] = useTransition();
   const { setTheme } = useTheme();
   const [current, setCurrent] = useState("light");
+  // Liquid Glass lens (same kit as WARD). Off without WebGL2 or when the phone asks for less
+  // motion or transparency: then the CSS pill below slides as before.
+  const glass = useGlassAllowed();
 
   useEffect(() => {
     const read = () => setCurrent(document.documentElement.getAttribute("data-theme") || "light");
@@ -55,6 +60,8 @@ export function MobileNav() {
   };
 
   const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    // With the lens on, press, hold and drag are the lens's own.
+    if (glass) return;
     drag.current = { startX: event.clientX, active: true, moved: false };
   };
 
@@ -89,7 +96,8 @@ export function MobileNav() {
     <nav className={styles.mnav} aria-label={t("karma.nav.mobileMenu")}>
       <div
         ref={tabsRef}
-        className={styles.tabs}
+        className={glass ? `${styles.tabs} ${styles.glassTabs}` : styles.tabs}
+        data-glass-host={glass ? "" : undefined}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
@@ -105,14 +113,18 @@ export function MobileNav() {
           }
         }}
       >
-        <span
-          className={styles.pill}
-          aria-hidden="true"
-          style={{
-            transform: `translateX(calc(${Math.max(selected, 0)} * (54px + 2px)))`,
-            opacity: selected < 0 ? 0 : 1,
-          }}
-        />
+        {glass ? (
+          <GlassLens value={selected < 0 ? null : selected} orientation="horizontal" />
+        ) : (
+          <span
+            className={styles.pill}
+            aria-hidden="true"
+            style={{
+              transform: `translateX(calc(${Math.max(selected, 0)} * (54px + 2px)))`,
+              opacity: selected < 0 ? 0 : 1,
+            }}
+          />
+        )}
         {visible.map((item, index) => (
           <Link
             key={item.path}
@@ -121,9 +133,16 @@ export function MobileNav() {
             aria-current={isActive(item.path) ? "page" : undefined}
             onClick={() => setSelected(index)}
             draggable={false}
+            data-glass-option={glass ? "" : undefined}
           >
-            <KIcon name={item.icon} size={18} />
-            <span>{t(`nav.${item.key}`)}</span>
+            {/* The lens takes its colour and shape from this flat highlight, and hides it while it moves. */}
+            {glass && index === selected && (
+              <span className={styles.hl} aria-hidden="true" data-glass-highlight="" />
+            )}
+            <span className={styles.label}>
+              <KIcon name={item.icon} size={18} />
+              <span>{t(`nav.${item.key}`)}</span>
+            </span>
           </Link>
         ))}
       </div>

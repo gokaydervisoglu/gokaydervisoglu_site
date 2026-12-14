@@ -16,12 +16,15 @@
     align-items: center;
     gap: 2px;
     padding: 5px;
-    border: 1px solid var(--k-line);
+    border: 1px solid color-mix(in srgb, var(--k-line) 70%, transparent);
     border-radius: 999px;
-    background: color-mix(in srgb, var(--k-surface) 86%, transparent);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+    /* Frosted glass bar, like WARD's: the page shows through, blurred and a little richer. */
+    background: color-mix(in srgb, var(--k-surface) 72%, transparent);
+    backdrop-filter: blur(16px) saturate(1.6);
+    -webkit-backdrop-filter: blur(16px) saturate(1.6);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.35),
+      0 10px 30px rgba(0, 0, 0, 0.16);
     font-family: var(--font-body);
 
     a,
@@ -45,7 +48,16 @@
       text-decoration: none;
     }
 
-    a span {
+    .label {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .label > span {
       max-width: 54px;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -84,6 +96,31 @@
     touch-action: pan-y;
   }
 
+  /* Liquid Glass mode: the lens (a canvas the kit adds) does the sliding and the press. */
+  .glassTabs {
+    isolation: isolate;
+
+    a:active {
+      transform: none;
+    }
+  }
+
+  /* Flat highlight inside the selected tab. Opaque on purpose: the lens takes its colour from it. */
+  .hl {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: 999px;
+    background: var(--k-soft);
+    box-shadow: inset 0 0 0 1px var(--k-line);
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+  }
+
+  .tabs[data-glass-moving] .hl {
+    opacity: 0;
+  }
+
   /* The highlight behind the selected tab. It slides with a slight overshoot, like the iOS tab bar. */
   .pill {
     position: absolute;
@@ -109,6 +146,22 @@
 
     .mnav a:active {
       transform: none;
+    }
+  }
+
+  :global([data-theme="dark"]) .mnav {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      0 10px 30px rgba(0, 0, 0, 0.4);
+  }
+
+  /* Less see-through or more contrast asked for: a solid bar. */
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    .mnav {
+      background: var(--k-surface);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border-color: var(--k-line2);
     }
   }
 
