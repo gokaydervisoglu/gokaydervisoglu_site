@@ -177,7 +177,13 @@
       ],
       "degree": "Bachelor's Degree, Computer Engineering · Rize, Turkey",
       "gpa": "3.05",
-      "years": "2021 – 2026"
+      "years": "2021 – 2026",
+      "eduLabels": {
+        "school": "School",
+        "degree": "Degree",
+        "years": "Years",
+        "gpa": "GPA"
+      }
     },
     "work": {
       "heading": "Projects",
