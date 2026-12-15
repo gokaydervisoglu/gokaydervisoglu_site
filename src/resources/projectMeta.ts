@@ -3,6 +3,7 @@
 export type ProjectCategory = "personal" | "ai" | "uav";
 
 export const projectCategories: Record<string, ProjectCategory> = {
+  easyqr: "ai",
   updateflow: "personal",
   ward: "personal",
   "comic-book-collection-manager": "personal",
