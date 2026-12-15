@@ -33,3 +33,21 @@ export function useGlassAllowed(): boolean {
 
   return allowed;
 }
+
+/** Whether a media query matches now. False on the server and for the first paint. */
+export function useMediaQuery(query: string): boolean {
+  const [matches, setMatches] = useState(false);
+
+  useEffect(() => {
+    const list = window.matchMedia(query);
+    const update = () => setMatches(list.matches);
+    update();
+    list.addEventListener("change", update);
+    return () => list.removeEventListener("change", update);
+  }, [query]);
+
+  return matches;
+}
+
+/** Wider than a phone: the karma pages switch to their desktop layout above 760px. */
+export const DESKTOP_QUERY = "(min-width: 761px)";
