@@ -196,6 +196,13 @@
         "personal": "Kişisel projeler"
       },
       "projects": {
+        "easyqr": {
+          "title": "EasyQR",
+          "event": "QR menü platformu",
+          "metric": "Next.js",
+          "metricLabel": "Geliştiriliyor",
+          "desc": "Restoran ve kafeler için yapay zekâ destekli QR menü platformu. Eski siteyi baştan yeniden yazıp üzerine çok sayıda yeni özellik ekledim."
+        },
         "updateflow": {
           "title": "UpdateFlow",
           "event": "Masaüstü uygulaması",

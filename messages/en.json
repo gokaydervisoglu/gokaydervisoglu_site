@@ -196,6 +196,13 @@
         "personal": "Personal projects"
       },
       "projects": {
+        "easyqr": {
+          "title": "EasyQR",
+          "event": "QR menu platform",
+          "metric": "Next.js",
+          "metricLabel": "In development",
+          "desc": "AI-assisted QR menu platform for restaurants and cafés. I rebuilt the legacy site from scratch and have since added many new features."
+        },
         "updateflow": {
           "title": "UpdateFlow",
           "event": "Desktop app",
