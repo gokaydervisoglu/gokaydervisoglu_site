@@ -8,6 +8,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { KIcon } from "@/components/karma/Icons";
 import { Socials } from "@/components/karma/Socials";
 import { SectionNav } from "@/components/karma/SectionNav";
+import { SectionNavStuck } from "@/components/karma/SectionNavStuck";
 import styles from "@/components/karma/karma.module.scss";
 
 export async function generateMetadata({
@@ -103,6 +104,7 @@ export default async function About({
 
       <div className={styles.abody}>
         <SectionNav sections={sections} label={t("karma.about.sections")} />
+        <SectionNavStuck />
         <div>
           <section className={styles.asec} id="experience">
             <h2 className={styles.h2}>{about.work.title}</h2>
