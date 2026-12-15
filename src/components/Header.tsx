@@ -12,6 +12,9 @@ import { useTranslations } from "next-intl";
 import { ThemeToggle } from "./ThemeToggle";
 import styles from "./Header.module.scss";
 import { MobileNav } from "./karma/MobileNav";
+import { GlassLanguageSwitch, GlassPageNav } from "./karma/GlassHeaderNav";
+import { GLASS_SPOTS } from "@/lib/ui/glass-spots";
+import { useGlassAllowed } from "@/lib/ui/glass-prefs";
 
 type TimeDisplayProps = {
   timeZone: string;
@@ -52,6 +55,11 @@ export const Header = () => {
   const pathname = usePathname() ?? "";
   const params = useParams();
   const t = useTranslations();
+  // Liquid Glass lens on the desktop menu and EN/TR switcher (switches in lib/ui/glass-spots.ts).
+  // Off without WebGL2 or when the system asks for less motion or transparency.
+  const glass = useGlassAllowed();
+  const glassNav = GLASS_SPOTS.desktopNav && glass;
+  const glassLang = GLASS_SPOTS.desktopLanguage && glass;
 
   // params.locale from [locale] segment; fall back to checking window.location
   const currentLocale = (params?.locale as string) || "en";
@@ -142,8 +150,17 @@ export const Header = () => {
               padding="4"
               gap="2"
               horizontal="center"
+              className={GLASS_SPOTS.desktopLanguage ? styles.frosted : undefined}
             >
-              {routing.locales.map((locale) => (
+              {glassLang ? (
+                <GlassLanguageSwitch
+                  locales={routing.locales}
+                  current={clientLocale}
+                  pending={isPending}
+                  onChange={handleLanguageChange}
+                />
+              ) : (
+                routing.locales.map((locale) => (
                 <ToggleButton
                   key={locale}
                   selected={clientLocale === locale}
@@ -152,7 +169,8 @@ export const Header = () => {
                 >
                   {locale.toUpperCase()}
                 </ToggleButton>
-              ))}
+                ))
+              )}
             </Row>
           )}
         </Row>
@@ -167,9 +185,15 @@ export const Header = () => {
             padding="4"
             horizontal="center"
             zIndex={1}
-            className={styles.navBar}
+            className={
+              GLASS_SPOTS.desktopNav ? `${styles.navBar} ${styles.frosted}` : styles.navBar
+            }
           >
             <Row gap="4" vertical="center" textVariant="body-default-s" suppressHydrationWarning>
+              {glassNav ? (
+                <GlassPageNav pathname={pathname} localePath={localePath} label={navLabel} />
+              ) : (
+              <>
               {routes["/"] && (
                 <ToggleButton prefixIcon="home" href={localePath("/")} selected={pathname === "/"} />
               )}
@@ -268,6 +292,8 @@ export const Header = () => {
                     />
                   </Row>
                 </>
+              )}
+              </>
               )}
               {display.themeSwitcher && (
                 <>

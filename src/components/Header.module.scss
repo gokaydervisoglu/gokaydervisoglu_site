@@ -66,3 +66,61 @@
         }
     }
 }
+/* ---------- Liquid Glass (switches in src/lib/ui/glass-spots.ts) ---------- */
+
+/* Frosted desktop menu and language pill, like the mobile bottom menu: the page shows
+   through, blurred and a little richer. */
+.frosted {
+    background: color-mix(in srgb, var(--page-background) 70%, transparent) !important;
+    backdrop-filter: blur(16px) saturate(1.6);
+    -webkit-backdrop-filter: blur(16px) saturate(1.6);
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    .frosted {
+        background: var(--page-background) !important;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+}
+
+/* The row the lens slides along. */
+.glassHost {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    gap: var(--static-space-4);
+}
+
+/* One option: the real ToggleButton, with the flat highlight behind it when selected. */
+.glassOpt {
+    position: relative;
+    display: flex;
+
+    > :not([data-glass-highlight]) {
+        position: relative;
+        z-index: 1;
+    }
+}
+
+/* The selected option's own grey is the highlight's job now. */
+.glassOpt:has([data-glass-highlight]) > :not([data-glass-highlight]) {
+    background: transparent !important;
+    border-color: transparent !important;
+}
+
+/* Flat highlight. Opaque on purpose: the lens takes its colour and corners from it. */
+.glassHl {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: var(--radius-m);
+    background: color-mix(in srgb, var(--neutral-on-background-strong) 10%, var(--page-background));
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+}
+
+.glassHost[data-glass-moving] .glassHl {
+    opacity: 0;
+}
