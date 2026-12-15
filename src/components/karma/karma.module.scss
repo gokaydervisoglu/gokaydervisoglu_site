@@ -479,6 +479,22 @@ a.arow:hover b {
   font-weight: 600;
 }
 
+/* On a computer the home page's intro and recent projects sit together in the middle of the screen, between the menu and the footer. */
+@media (min-width: #{$sm + 1}) {
+  .home {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 34px 0;
+
+    /* In a column, auto side margins would shrink the list to its text, so it keeps its full width as before. */
+    .recent {
+      width: 100%;
+    }
+  }
+}
+
 /* The section list on the left is only for phones now, as tabs at the top. */
 @media (min-width: #{$sm + 1}) {
   .abody {
