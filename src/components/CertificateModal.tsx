@@ -2,6 +2,7 @@
 
 import { useEffect, useCallback } from "react";
 import styles from "./CertificateModal.module.scss";
+import { GLASS_SPOTS } from "@/lib/ui/glass-spots";
 
 interface CertificateModalProps {
   isOpen: boolean;
@@ -48,7 +49,12 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className={styles.modal} onClick={handleBackdropClick}>
+    <div
+      // Frosted frame: the project page shows through, blurred. Switch: certificateModal in
+      // lib/ui/glass-spots.ts.
+      className={GLASS_SPOTS.certificateModal ? `${styles.modal} ${styles.glass}` : styles.modal}
+      onClick={handleBackdropClick}
+    >
       <div className={styles.modalContent}>
         <button className={styles.closeButton} onClick={onClose} aria-label="Close modal">
           ×
