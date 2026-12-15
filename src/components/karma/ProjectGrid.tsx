@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import type { ProjectItem } from "./getProjectItems";
 import { ProjectCard } from "./ProjectCard";
 import styles from "./karma.module.scss";
@@ -19,6 +19,26 @@ export function ProjectGrid({
   children?: ReactNode;
 }) {
   const [filter, setFilter] = useState<Filter>("all");
+  // Where the pressed button sat on screen before the list changed. Changing the list
+  // must not move the page: the browser's scroll anchoring can pick a project row that
+  // stays in the new list and scroll to follow it, which throws the page down on a phone.
+  const pressed = useRef<{ el: HTMLElement; top: number } | null>(null);
+
+  useLayoutEffect(() => {
+    const was = pressed.current;
+    pressed.current = null;
+    if (!was || !was.el.isConnected) return;
+    const drift = was.el.getBoundingClientRect().top - was.top;
+    if (Math.abs(drift) > 0.5) {
+      window.scrollTo({ top: window.scrollY + drift, behavior: "instant" });
+    }
+  }, [filter]);
+
+  const choose = (f: Filter, el: HTMLElement) => {
+    if (f === filter) return;
+    pressed.current = { el, top: el.getBoundingClientRect().top };
+    setFilter(f);
+  };
   const count = (f: Filter) =>
     f === "all" ? projects.length : projects.filter((p) => p.category === f).length;
   const filters = (["all", "ai", "uav", "personal"] as Filter[]).filter((f) => count(f) > 0);
@@ -29,7 +49,12 @@ export function ProjectGrid({
         {children}
         <div className={styles.filters} role="group" aria-label={filterLabel}>
           {filters.map((f) => (
-            <button key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)}>
+            <button
+              key={f}
+              type="button"
+              aria-pressed={filter === f}
+              onClick={(e) => choose(f, e.currentTarget)}
+            >
               {labels[f]}
               <span>{count(f)}</span>
             </button>
