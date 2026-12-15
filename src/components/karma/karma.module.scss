@@ -215,62 +215,19 @@ $sm: 760px;
   justify-content: center;
 }
 
-.pathCard {
-  padding: 28px;
-}
-
-.pathHead {
+.recent {
+  max-width: 700px;
+  margin: 36px auto 0;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 22px;
+  flex-direction: column;
 
-  h2 {
-    font-size: 18px;
-    font-weight: 700;
-  }
-}
-
-.tl {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  position: relative;
-  display: flex;
-  gap: 20px;
-
-  &::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 6px;
-    height: 2px;
-    background: var(--k-track);
+  .h2 {
+    text-align: center;
   }
 
-  li {
-    position: relative;
-    flex: 1 1 0;
-    padding: 26px 0 0;
+  .link {
+    align-self: center;
   }
-}
-
-.dot {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 14px;
-  height: 14px;
-  border-radius: 999px;
-  background: var(--k-surface);
-  border: 3px solid var(--k-accent);
-}
-
-.now .dot {
-  background: var(--k-accent);
-  box-shadow: 0 0 0 4px var(--k-glow);
 }
 
 .tlYear {
@@ -278,23 +235,6 @@ $sm: 760px;
   font-size: 12px;
   color: var(--k-accent);
   font-weight: 500;
-}
-
-.tlTitle {
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.3;
-  margin-top: 2px !important;
-}
-
-.tlSub {
-  font-size: 13px;
-  line-height: 1.45;
-  color: var(--k-muted);
-}
-
-.recent {
-  margin-top: 36px;
 }
 
 /* ---------- About ---------- */
@@ -803,35 +743,6 @@ a.achItem:hover {
 
     p {
       font-size: 16px;
-    }
-  }
-
-  .pathCard {
-    padding: 22px 20px;
-  }
-
-  .tl {
-    display: block;
-
-    &::before {
-      left: 6px;
-      right: auto;
-      top: 8px;
-      bottom: 8px;
-      width: 2px;
-      height: auto;
-    }
-
-    li {
-      padding: 0 0 18px 28px;
-    }
-
-    li:last-child {
-      padding-bottom: 0;
-    }
-
-    .dot {
-      top: 3px;
     }
   }
 

@@ -159,44 +159,8 @@
       "mobileMenu": "Mobile menu"
     },
     "home": {
-      "chip": "Computer Engineer · AI, test automation, systems",
-      "timelineTitle": "The path so far",
-      "fullStory": "Full story",
       "recentProjects": "Recent projects",
-      "allProjects": "All {count} projects",
-      "timeline": [
-        {
-          "year": "2021",
-          "title": "Started Computer Engineering",
-          "sub": "Recep Tayyip Erdoğan University"
-        },
-        {
-          "year": "2024",
-          "title": "SAYZEK Datathon",
-          "sub": "Top 10 finalist"
-        },
-        {
-          "year": "2025",
-          "title": "TEKNOFEST · IDEF · TÜBİTAK",
-          "sub": "4th in Turkey, UAV fault detection, 2209-A grant"
-        },
-        {
-          "year": "2025",
-          "title": "Kafein",
-          "sub": "Cyber Security Intern"
-        },
-        {
-          "year": "2026",
-          "title": "Turkcell",
-          "sub": "Software Test Intern"
-        },
-        {
-          "year": "Now",
-          "title": "Building software products",
-          "sub": "",
-          "now": true
-        }
-      ]
+      "allProjects": "All {count} projects"
     },
     "about": {
       "eyebrow": "Computer Engineer · Trabzon, Turkey",

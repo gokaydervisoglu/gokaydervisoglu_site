@@ -26,8 +26,6 @@ export async function generateMetadata({
   });
 }
 
-type TimelineItem = { year: string; title: string; sub: string; now?: boolean };
-
 export default async function Home({
   params,
 }: {
@@ -38,7 +36,6 @@ export default async function Home({
 
   const t = await getTranslations({ locale });
   const { home, about } = renderContent(t);
-  const timeline = t.raw("karma.home.timeline") as TimelineItem[];
   const projects = getProjectItems(locale, t);
   const recent = projects.slice(0, 3);
 
@@ -59,7 +56,6 @@ export default async function Home({
       />
 
       <section className={styles.vhero}>
-        <span className={styles.chip}>{t("karma.home.chip")}</span>
         <h1>{t("home.headline")}</h1>
         <p>
           {t("home.sublinePre")}
@@ -75,25 +71,6 @@ export default async function Home({
           </Link>
         </div>
         <Socials />
-      </section>
-
-      <section className={`${styles.card} ${styles.pathCard}`}>
-        <div className={styles.pathHead}>
-          <h2>{t("karma.home.timelineTitle")}</h2>
-          <Link href="/about" className={styles.link}>
-            {t("karma.home.fullStory")} <KIcon name="arrow" size={14} />
-          </Link>
-        </div>
-        <ol className={styles.tl}>
-          {timeline.map((item) => (
-            <li key={`${item.year}-${item.title}`} className={item.now ? styles.now : undefined}>
-              <span className={styles.dot} />
-              <div className={styles.tlYear}>{item.year}</div>
-              <p className={styles.tlTitle}>{item.title}</p>
-              {item.sub && <p className={styles.tlSub}>{item.sub}</p>}
-            </li>
-          ))}
-        </ol>
       </section>
 
       <section className={styles.recent}>

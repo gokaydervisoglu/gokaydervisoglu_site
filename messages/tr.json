@@ -159,44 +159,8 @@
       "mobileMenu": "Mobil menü"
     },
     "home": {
-      "chip": "Bilgisayar Mühendisi · Yapay zekâ, test otomasyonu, sistemler",
-      "timelineTitle": "Şimdiye kadarki yol",
-      "fullStory": "Tüm hikâye",
       "recentProjects": "Son projeler",
-      "allProjects": "Tüm projeler ({count})",
-      "timeline": [
-        {
-          "year": "2021",
-          "title": "Bilgisayar Mühendisliğine başladım",
-          "sub": "Recep Tayyip Erdoğan Üniversitesi"
-        },
-        {
-          "year": "2024",
-          "title": "SAYZEK Datathon",
-          "sub": "İlk 10 finalist"
-        },
-        {
-          "year": "2025",
-          "title": "TEKNOFEST · IDEF · TÜBİTAK",
-          "sub": "Türkiye 4.'lüğü, İHA arıza tespiti, 2209-A desteği"
-        },
-        {
-          "year": "2025",
-          "title": "Kafein",
-          "sub": "Siber Güvenlik Stajyeri"
-        },
-        {
-          "year": "2026",
-          "title": "Turkcell",
-          "sub": "Yazılım Test Stajyeri"
-        },
-        {
-          "year": "Şimdi",
-          "title": "Yazılım ürünleri geliştiriyorum",
-          "sub": "",
-          "now": true
-        }
-      ]
+      "allProjects": "Tüm projeler ({count})"
     },
     "about": {
       "eyebrow": "Bilgisayar Mühendisi · Trabzon, Türkiye",
