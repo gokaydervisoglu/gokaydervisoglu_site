@@ -50,6 +50,7 @@ const paths: Record<string, ReactNode> = {
     </>
   ),
   arrow: <path d="M5 12h14M13 6l6 6-6 6" />,
+  back: <path d="M19 12H5M11 6l-6 6 6 6" />,
   cup: (
     <>
       <path d="M8 4h8v5a4 4 0 0 1-8 0V4z" />

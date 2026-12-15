@@ -6,7 +6,6 @@ import {
   Column,
   Heading,
   Text,
-  SmartLink,
   Row,
   Icon,
   Line,
@@ -17,6 +16,7 @@ import { formatDate } from "@/utils/formatDate";
 import { ScrollToHash, CustomMDX } from "@/components";
 import { Metadata } from "next";
 import { RelatedProjects } from "@/components/karma/RelatedProjects";
+import { BackButton } from "@/components/karma/BackButton";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 
@@ -148,12 +148,12 @@ export default async function Project({
           image: `${baseURL}${person.avatar}`,
         }}
       />
-      <Column maxWidth="s" gap="16" horizontal="center" align="center">
-        <SmartLink href={locale === "tr" ? "/tr/work" : "/work"}>
-          <Text variant="label-strong-m">{t("work.backToProjects")}</Text>
-        </SmartLink>
+      <Row fillWidth horizontal="start">
+        <BackButton href="/work" label={t("work.backToProjects")} />
+      </Row>
 
-        <Row padding="l" radius="full" background="brand-alpha-weak" marginTop="24">
+      <Column maxWidth="s" gap="16" horizontal="center" align="center">
+        <Row padding="l" radius="full" background="brand-alpha-weak">
           <Icon name={getProjectIcon(post.metadata.title)} size="xl" onBackground="brand-strong" />
         </Row>
 

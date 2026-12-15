@@ -1,0 +1,75 @@
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px 0 10px;
+  border: 1px solid color-mix(in srgb, var(--k-line) 70%, transparent);
+  border-radius: 999px;
+  /* Frosted glass, like the mobile bottom menu: the page shows through, blurred. */
+  background: color-mix(in srgb, var(--k-surface) 72%, transparent);
+  backdrop-filter: blur(16px) saturate(1.6);
+  -webkit-backdrop-filter: blur(16px) saturate(1.6);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 4px 14px rgba(0, 0, 0, 0.08);
+  color: var(--k-fg);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+
+  &:hover {
+    background: color-mix(in srgb, var(--k-soft) 80%, transparent);
+  }
+
+  &:active {
+    transform: scale(0.96);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--k-accent);
+    outline-offset: 2px;
+  }
+
+  svg {
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+  }
+
+  &:hover svg {
+    transform: translateX(-2px);
+  }
+}
+
+:global([data-theme="dark"]) .back {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 4px 14px rgba(0, 0, 0, 0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back,
+  .back svg {
+    transition: none;
+  }
+
+  .back:active,
+  .back:hover svg {
+    transform: none;
+  }
+}
+
+/* Less see-through or more contrast asked for: a solid button. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .back {
+    background: var(--k-surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-color: var(--k-line2);
+  }
+}
