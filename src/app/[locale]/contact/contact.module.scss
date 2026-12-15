@@ -128,3 +128,116 @@
     transform: translate(-50%, 0);
   }
 }
+
+/* ---------- Liquid Glass send button (switch: contactSubmit in src/lib/ui/glass-spots.ts) ----------
+   GlassActionButton is copied verbatim from WARD, which styles it with Tailwind. This site has
+   no Tailwind, so the few utilities it uses (size "lg") are written out here, matched by their
+   class names. Its colours come from .btnPri: the glass tints itself with them. */
+.glassSend {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  height: 48px;
+  padding-left: 24px;
+  border: 0;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+
+  &:focus-visible {
+    box-shadow:
+      0 0 0 2px var(--page-background),
+      0 0 0 4px var(--k-accent);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+  }
+
+  &[aria-disabled="true"] {
+    cursor: default;
+  }
+
+  /* The label's box: 16px larger than the text on every side, so a letter's blur has room. */
+  > [class~="-m-4"] {
+    position: relative;
+    display: inline-flex;
+    box-sizing: content-box;
+    margin: -16px;
+    padding: 16px;
+    overflow: hidden;
+    transition: width 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  [class~="invisible"] {
+    position: absolute;
+    visibility: hidden;
+  }
+
+  /* The room the droplet keeps apart from the body; it closes as they merge. */
+  > [class~="shrink-0"] {
+    flex-shrink: 0;
+    transition: width 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  /* The divider of the plain look, without WebGL2. */
+  [data-glass-fallback] {
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: currentColor;
+    opacity: 0.2;
+    pointer-events: none;
+  }
+
+  [data-glass-drop] {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    pointer-events: none;
+    transition: translate 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+    > span {
+      display: flex;
+    }
+
+    svg {
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  [class~="sr-only"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    > [class~="-m-4"],
+    > [class~="shrink-0"],
+    [data-glass-drop] {
+      transition: none;
+    }
+  }
+}

@@ -7,6 +7,8 @@ import styles from "@/app/[locale]/contact/contact.module.scss";
 import k from "@/components/karma/karma.module.scss";
 import { KIcon } from "@/components/karma/Icons";
 import { useTranslations } from "next-intl";
+import { GlassActionButton } from "@/components/liquid-glass/glass-action-button";
+import { GLASS_SPOTS } from "@/lib/ui/glass-spots";
 
 export default function Contact() {
   const t = useTranslations("contact");
@@ -28,33 +30,44 @@ export default function Contact() {
     return regex.test(email);
   };
 
+  // The first problem with the form, or null when it can be sent.
+  const formError = () => {
+    const { name, email, message } = formData;
+    if (!name.trim()) return t("errorName");
+    if (!email.trim() || !validateEmail(email)) return t("errorEmail");
+    if (!message.trim()) return t("errorMessage");
+    return null;
+  };
+
+  const mailtoLink = () =>
+    `mailto:${person.email}?subject=Contact from ${encodeURIComponent(formData.name)}&body=${encodeURIComponent(formData.message + "\n\n---\nSent from gokaydervisoglu.com")}`;
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-
-    const { name, email, message } = formData;
-
-    if (!name.trim()) {
-      showToast(t("errorName"), "error");
+    const error = formError();
+    if (error) {
+      showToast(error, "error");
       return;
     }
-
-    if (!email.trim() || !validateEmail(email)) {
-      showToast(t("errorEmail"), "error");
-      return;
-    }
-
-    if (!message.trim()) {
-      showToast(t("errorMessage"), "error");
-      return;
-    }
-
-    const mailtoLink = `mailto:${person.email}?subject=Contact from ${encodeURIComponent(name)}&body=${encodeURIComponent(message + "\n\n---\nSent from gokaydervisoglu.com")}`;
-
+    const link = mailtoLink();
     showToast(t("successRedirect"), "success");
-
     setTimeout(() => {
-      window.location.href = mailtoLink;
+      window.location.href = link;
     }, 1500);
+  };
+
+  // The Liquid Glass send button's action: it stays "pending" until the email opens, and a
+  // form problem splits the droplet off again with the error on the button.
+  const sendWithGlass = async () => {
+    const error = formError();
+    if (error) {
+      showToast(error, "error");
+      throw new Error(error);
+    }
+    const link = mailtoLink();
+    showToast(t("successRedirect"), "success");
+    await new Promise((done) => setTimeout(done, 1500));
+    window.location.href = link;
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -158,9 +171,27 @@ export default function Contact() {
               rows={5}
             />
           </label>
-          <button type="submit" className={`${k.btn} ${k.btnPri}`}>
-            <KIcon name="send" /> {t("sendButton")}
-          </button>
+          {/* Liquid Glass send button (same as WARD's "Kombin öner"). Switch: contactSubmit in
+              lib/ui/glass-spots.ts; off, the plain button below comes back. */}
+          {GLASS_SPOTS.contactSubmit ? (
+            <GlassActionButton
+              material="tinted"
+              size="lg"
+              className={`${k.btnPri} ${styles.glassSend}`}
+              pendingLabel={t("sending")}
+              successLabel={t("sent")}
+              errorLabel={t("checkForm")}
+              resetAfter={2500}
+              icon={<KIcon name="send" />}
+              onAction={sendWithGlass}
+            >
+              {t("sendButton")}
+            </GlassActionButton>
+          ) : (
+            <button type="submit" className={`${k.btn} ${k.btnPri}`}>
+              <KIcon name="send" /> {t("sendButton")}
+            </button>
+          )}
         </form>
       </div>
 

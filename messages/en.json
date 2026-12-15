@@ -142,7 +142,10 @@
     "errorName": "Please enter your name",
     "errorEmail": "Please enter a valid email address",
     "errorMessage": "Please enter your message",
-    "successRedirect": "Redirecting to email client..."
+    "successRedirect": "Redirecting to email client...",
+    "sending": "Opening email",
+    "sent": "Email ready",
+    "checkForm": "Check the form"
   },
   "notFound": {
     "title": "404",

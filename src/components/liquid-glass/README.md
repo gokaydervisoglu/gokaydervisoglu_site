@@ -9,7 +9,14 @@ Only the files this site uses are here:
 | File | Why |
 | --- | --- |
 | `engine.ts`, `dom-snapshot.ts`, `glass-layer.tsx` | Shared engine: one WebGL2 context, page snapshot, glass styles |
-| `glass-lens.tsx` | Sliding lens for the mobile bottom menu (`karma/MobileNav.tsx`) |
+| `glass-lens.tsx` | Sliding lens: mobile bottom menu, desktop top menu and EN/TR switcher, Projects filters, About contents |
+| `glass-action-button.tsx` | Send button on the Contact page |
+| `glass-sweep.ts`, `glass-gather.ts`, `glass-wave-model.ts`, `glass-wave-renderer.ts` | Imported by `glass-action-button.tsx` (its optional page sweep; the site does not turn it on) |
+
+Each place can be turned off on its own in `src/lib/ui/glass-spots.ts`.
+
+`glass-action-button.tsx` is styled with Tailwind in WARD. This site has no Tailwind, so the
+utilities it uses are written out in `app/[locale]/contact/contact.module.scss` (`.glassSend`).
 
 ## Local patches
 

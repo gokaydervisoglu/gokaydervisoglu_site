@@ -142,7 +142,10 @@
     "errorName": "Lütfen adınızı girin",
     "errorEmail": "Lütfen geçerli bir e-posta adresi girin",
     "errorMessage": "Lütfen mesajınızı girin",
-    "successRedirect": "E-posta istemcisine yönlendiriliyor..."
+    "successRedirect": "E-posta istemcisine yönlendiriliyor...",
+    "sending": "E-posta açılıyor",
+    "sent": "E-posta hazır",
+    "checkForm": "Formu kontrol et"
   },
   "notFound": {
     "title": "404",
