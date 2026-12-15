@@ -49,7 +49,8 @@ export default async function About({
     { id: "skills", label: t("karma.about.nav.skills") },
   ];
 
-  const achievementIcons = ["cup", "flask", "cup", "present"];
+  const eduLabel = (key: "school" | "degree" | "years" | "gpa") =>
+    t(`karma.about.eduLabels.${key}`);
 
   return (
     <main className={styles.wrap}>
@@ -136,31 +137,23 @@ export default async function About({
           {about.achievements && (
             <section className={styles.asec} id="achievements">
               <h2 className={styles.h2}>{about.achievements.title}</h2>
-              <div className={styles.ach}>
-                {about.achievements.items.map((item, index) => {
+              <div className={styles.rows}>
+                {about.achievements.items.map((item) => {
                   const inner = (
                     <>
-                      <span className={styles.tile}>
-                        <KIcon name={achievementIcons[index] ?? "cup"} size={18} />
+                      <span className={styles.tlYear}>{item.year}</span>
+                      <span>
+                        <b>{item.title}</b>
+                        <span className={styles.muted}> · {item.description}</span>
                       </span>
-                      <div>
-                        <span className={styles.tlYear}>{item.year}</span>
-                        <p>
-                          {item.title} – {item.description}
-                        </p>
-                      </div>
                     </>
                   );
                   return item.link ? (
-                    <Link
-                      key={item.title}
-                      href={item.link}
-                      className={`${styles.card} ${styles.achItem}`}
-                    >
+                    <Link key={item.title} href={item.link} className={styles.arow}>
                       {inner}
                     </Link>
                   ) : (
-                    <div key={item.title} className={`${styles.card} ${styles.achItem}`}>
+                    <div key={item.title} className={styles.arow}>
                       {inner}
                     </div>
                   );
@@ -169,49 +162,52 @@ export default async function About({
             </section>
           )}
 
-          <section className={styles.asec} id="education">
-            <h2 className={styles.h2}>{about.studies.title}</h2>
-            {about.studies.institutions.map((institution) => (
-              <div key={institution.name} className={`${styles.card} ${styles.edu}`}>
-                <span className={styles.tile}>
-                  <KIcon name="cap" size={18} />
-                </span>
-                <div className={styles.eduMain}>
-                  <p style={{ fontWeight: 700 }}>{institution.name}</p>
-                  <p className={styles.muted} style={{ fontSize: 14 }}>
-                    {t("karma.about.degree")}
-                  </p>
-                </div>
-                <div className={styles.gpa}>
-                  <p>
-                    <b>{t("karma.about.gpa")}</b>
-                    <span className={styles.muted} style={{ fontSize: 14 }}>
-                      /4.00
+          <div className={styles.eduSkills}>
+            <section className={styles.asec} id="education">
+              <h2 className={styles.h2}>{about.studies.title}</h2>
+              {about.studies.institutions.map((institution) => (
+                <div key={institution.name} className={styles.rows}>
+                  <div className={styles.drow}>
+                    <span className={styles.dkey}>{eduLabel("school")}</span>
+                    <b>{institution.name}</b>
+                  </div>
+                  <div className={styles.drow}>
+                    <span className={styles.dkey}>{eduLabel("degree")}</span>
+                    <span>{t("karma.about.degree")}</span>
+                  </div>
+                  <div className={styles.drow}>
+                    <span className={styles.dkey}>{eduLabel("years")}</span>
+                    <span>{t("karma.about.years")}</span>
+                  </div>
+                  <div className={styles.drow}>
+                    <span className={styles.dkey}>{eduLabel("gpa")}</span>
+                    <span>
+                      <b>{t("karma.about.gpa")}</b>
+                      <span className={styles.muted}> /4.00</span>
                     </span>
-                  </p>
-                  <p className={`${styles.tlYear} ${styles.muted}`}>{t("karma.about.years")}</p>
-                </div>
-              </div>
-            ))}
-          </section>
-
-          <section className={styles.asec} id="skills">
-            <h2 className={styles.h2}>{about.technical.title}</h2>
-            <div className={styles.skills}>
-              {about.technical.skills.map((skill) => (
-                <div key={skill.title} className={`${styles.card} ${styles.skill}`}>
-                  <p>{skill.title}</p>
-                  <div className={styles.chips}>
-                    {skill.tags?.map((tag) => (
-                      <span key={tag.name} className={styles.chip}>
-                        {tag.name}
-                      </span>
-                    ))}
                   </div>
                 </div>
               ))}
-            </div>
-          </section>
+            </section>
+
+            <section className={styles.asec} id="skills">
+              <h2 className={styles.h2}>{about.technical.title}</h2>
+              <div className={styles.rows}>
+                {about.technical.skills.map((skill) => (
+                  <div key={skill.title} className={styles.drow}>
+                    <span className={styles.dkeyStrong}>{skill.title}</span>
+                    <div className={styles.chips}>
+                      {skill.tags?.map((tag) => (
+                        <span key={tag.name} className={styles.chip}>
+                          {tag.name}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          </div>
         </div>
       </div>
     </main>

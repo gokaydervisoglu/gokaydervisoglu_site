@@ -177,7 +177,13 @@
       ],
       "degree": "Lisans, Bilgisayar Mühendisliği · Rize, Türkiye",
       "gpa": "3.05",
-      "years": "2021 – 2026"
+      "years": "2021 – 2026",
+      "eduLabels": {
+        "school": "Okul",
+        "degree": "Bölüm",
+        "years": "Yıllar",
+        "gpa": "Not ortalaması"
+      }
     },
     "work": {
       "heading": "Projeler",

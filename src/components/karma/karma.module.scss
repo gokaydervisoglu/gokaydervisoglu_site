@@ -420,64 +420,73 @@ $sm: 760px;
   font-weight: 700;
 }
 
-.ach {
+/* Achievements, education and skills sit as plain rows with no cards, like the experience rows. */
+.rows {
+  margin-top: -16px;
+}
+
+.arow {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 20px;
+  align-items: baseline;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--k-line);
+  font-size: 15px;
+  line-height: 1.5;
 
-.achItem {
-  padding: 16px;
-  display: flex;
-  gap: 12px;
-  align-items: flex-start;
-  transition: border-color 0.15s;
-
-  p {
-    font-weight: 600;
-    line-height: 1.4;
+  .tlYear {
+    font-size: 13px;
   }
-}
-
-a.achItem:hover {
-  border-color: var(--k-accent);
-}
-
-.edu {
-  padding: 18px;
-  display: flex;
-  gap: 14px;
-  align-items: center;
-  flex-wrap: wrap;
-}
-
-.eduMain {
-  flex: 1;
-  min-width: 200px;
-}
-
-.gpa {
-  text-align: right;
 
   b {
-    font-size: 22px;
     font-weight: 700;
   }
 }
 
-.skills {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+a.arow b {
+  transition: color 0.15s;
 }
 
-.skill {
-  padding: 16px;
+a.arow:hover b {
+  color: var(--k-accent);
+}
 
-  > p {
-    font-weight: 600;
-    font-size: 14px;
-    margin-bottom: 10px !important;
+/* Education and skills stand side by side on the desktop. */
+.eduSkills {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 56px;
+  align-items: start;
+}
+
+.drow {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 16px;
+  align-items: baseline;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--k-line);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.dkey {
+  color: var(--k-muted);
+}
+
+.dkeyStrong {
+  font-weight: 600;
+}
+
+/* The section list on the left is only for phones now, as tabs at the top. */
+@media (min-width: #{$sm + 1}) {
+  .abody {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .snav {
+    display: none;
   }
 }
 
@@ -774,8 +783,7 @@ a.achItem:hover {
   .ahero,
   .abody,
   .xp,
-  .ach,
-  .skills {
+  .eduSkills {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -891,6 +899,21 @@ a.achItem:hover {
     flex-direction: row;
     flex-wrap: wrap;
     column-gap: 10px;
+  }
+
+  .eduSkills {
+    gap: 0;
+  }
+
+  .arow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+    padding: 12px 0;
+  }
+
+  .drow {
+    grid-template-columns: 110px minmax(0, 1fr);
+    gap: 12px;
   }
 
   .workHead h1 {
