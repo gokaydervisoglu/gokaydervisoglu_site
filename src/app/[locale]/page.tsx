@@ -4,7 +4,6 @@ import { person } from "@/resources";
 import { Link } from "@/i18n/routing";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { KIcon } from "@/components/karma/Icons";
-import { Socials } from "@/components/karma/Socials";
 import { getProjectItems } from "@/components/karma/getProjectItems";
 import styles from "@/components/karma/karma.module.scss";
 
@@ -70,7 +69,6 @@ export default async function Home({
             {t("home.getInTouch")}
           </Link>
         </div>
-        <Socials />
       </section>
 
       <section className={styles.recent}>
