@@ -1,3 +1,16 @@
+@use "../breakpoints.scss" as breakpoints;
+
+/* Centered on desktop; on phones it sits at the left, like a back button. */
+.row {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+
+  @include breakpoints.s {
+    justify-content: flex-start;
+  }
+}
+
 .back {
   display: inline-flex;
   align-items: center;

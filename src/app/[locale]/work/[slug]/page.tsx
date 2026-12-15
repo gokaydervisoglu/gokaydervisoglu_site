@@ -148,9 +148,7 @@ export default async function Project({
           image: `${baseURL}${person.avatar}`,
         }}
       />
-      <Row fillWidth horizontal="start">
-        <BackButton href="/work" label={t("work.backToProjects")} />
-      </Row>
+      <BackButton href="/work" label={t("work.backToProjects")} />
 
       <Column maxWidth="s" gap="16" horizontal="center" align="center">
         <Row padding="l" radius="full" background="brand-alpha-weak">
