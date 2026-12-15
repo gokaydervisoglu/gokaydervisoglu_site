@@ -236,7 +236,7 @@
   background: rgba(0, 0, 0, 0.45);
   backdrop-filter: blur(14px) saturate(1.4);
   -webkit-backdrop-filter: blur(14px) saturate(1.4);
-  animation: none;
+  animation: glassFadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 
   .modalContent {
     background: color-mix(in srgb, var(--page-background) 58%, transparent);
@@ -253,6 +253,12 @@
     backdrop-filter: blur(12px) saturate(1.5);
     -webkit-backdrop-filter: blur(12px) saturate(1.5);
     border-color: color-mix(in srgb, white 22%, transparent);
+  }
+}
+
+@keyframes glassFadeIn {
+  from {
+    opacity: 0;
   }
 }
 
