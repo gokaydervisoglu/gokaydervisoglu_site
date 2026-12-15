@@ -553,12 +553,16 @@ a.achItem:hover {
   text-decoration: none;
   transition: background 0.15s;
 
-  &:hover {
-    background: var(--k-soft);
-  }
+  /* Hover only for a real mouse or trackpad. On a phone the browser treats a touch as a hover
+     and keeps it, so a row you only scrolled past looked chosen. */
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background: var(--k-soft);
+    }
 
-  &:hover .prar {
-    color: var(--k-accent);
+    &:hover .prar {
+      color: var(--k-accent);
+    }
   }
 
   .ptitle {
