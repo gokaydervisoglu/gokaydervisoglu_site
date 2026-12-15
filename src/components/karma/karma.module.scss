@@ -1002,3 +1002,57 @@ a.achItem:hover {
     font-weight: inherit;
   }
 }
+
+/* About page contents: the lens marks the section you are in. On the desktop side list it
+   travels up and down (and takes the place of the accent line); on the phone's sticky tabs it
+   travels sideways (and takes the place of the underline). */
+.snavHost {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: inherit;
+  gap: inherit;
+  flex: none;
+}
+
+.snav.glassSnav {
+  a,
+  a.active {
+    position: relative;
+    border-left-color: transparent;
+  }
+}
+
+.snavHl {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: 10px;
+  background: var(--k-soft);
+  box-shadow: inset 0 0 0 1px var(--k-line);
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.snavHost[data-glass-moving] .snavHl {
+  opacity: 0;
+}
+
+.snavLabel {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: $sm) {
+  .snav.glassSnav {
+    a,
+    a.active {
+      border-bottom-color: transparent;
+    }
+
+    .snavHl {
+      inset: 4px 0;
+      border-radius: 999px;
+    }
+  }
+}
