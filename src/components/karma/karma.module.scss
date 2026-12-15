@@ -289,26 +289,54 @@ $sm: 760px;
   flex-direction: column;
 }
 
+/* Location, languages and links sit as one quiet line under the intro, with no card around them. */
 .pinfo {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 18px;
-  padding-top: 4px;
+  gap: 4px 10px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--k-muted);
+}
 
-  .loc {
-    width: auto;
-  }
+.pinfoItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
 
-  .socialsShift {
-    margin-left: -6px;
+  svg {
+    color: var(--k-accent);
   }
 }
 
-.pinfoSep {
-  width: 1px;
-  height: 18px;
-  background: var(--k-line);
+.pinfoDot {
+  color: var(--k-muted);
+  opacity: 0.55;
+  user-select: none;
+}
+
+.pinfoLinks {
+  display: flex;
+  gap: 2px;
+  margin-left: -6px;
+
+  .ico {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    color: var(--k-muted);
+
+    &:hover {
+      color: var(--k-fg);
+    }
+  }
+
+  svg {
+    width: 17px;
+    height: 17px;
+  }
 }
 
 .ph {
@@ -320,15 +348,6 @@ $sm: 760px;
   object-fit: cover;
   object-position: 50% 22%;
   display: block;
-}
-
-.loc {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-  font-size: 14px;
-  color: var(--k-muted);
-  width: 100%;
 }
 
 .abody {
@@ -786,24 +805,8 @@ a.achItem:hover {
   }
 
   .pinfo {
-    gap: 8px 10px;
-    padding: 14px;
-    background: var(--k-card);
-    border: 1px solid var(--k-line);
-    border-radius: 20px;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-
-    .loc {
-      width: 100%;
-    }
-
-    .socialsShift {
-      margin-left: -8px;
-    }
-  }
-
-  .pinfoSep {
-    display: none;
+    gap: 2px 8px;
+    font-size: 13px;
   }
 
   .abody {
@@ -930,10 +933,6 @@ a.achItem:hover {
   .form {
     padding: 22px 18px;
   }
-}
-
-.socialsShift {
-  margin-left: -8px;
 }
 
 /* Nothing inside the karma pages may be wider than its column, so the page never moves sideways on a phone. */

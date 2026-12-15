@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import { Fragment } from "react";
 import { Meta, Schema } from "@once-ui-system/core";
 import { baseURL, renderContent } from "@/resources";
 import { person } from "@/resources";
@@ -47,7 +48,7 @@ export default async function About({
     { id: "skills", label: t("karma.about.nav.skills") },
   ];
 
-  const achievementIcons = ["cup", "spark", "cup", "spark"];
+  const achievementIcons = ["cup", "flask", "cup", "present"];
 
   return (
     <main className={styles.wrap}>
@@ -77,19 +78,22 @@ export default async function About({
           </div>
           <p className={styles.lead}>{t("about.intro.description")}</p>
           <div className={styles.pinfo}>
-            <p className={styles.loc}>
-              <KIcon name="pin" size={15} /> {t("contact.locationValue")}
-            </p>
-            <span className={styles.pinfoSep} aria-hidden="true" />
-            <div className={styles.chips}>
-              {languages.map((language) => (
-                <span key={language} className={styles.chip}>
-                  {language}
+            <span className={styles.pinfoItem}>
+              <KIcon name="pin" size={14} />
+              {t("contact.locationValue")}
+            </span>
+            {languages.map((language) => (
+              <Fragment key={language}>
+                <span className={styles.pinfoDot} aria-hidden="true">
+                  ·
                 </span>
-              ))}
-            </div>
-            <span className={styles.pinfoSep} aria-hidden="true" />
-            <Socials className={styles.socialsShift} />
+                <span className={styles.pinfoItem}>{language}</span>
+              </Fragment>
+            ))}
+            <span className={styles.pinfoDot} aria-hidden="true">
+              ·
+            </span>
+            <Socials className={styles.pinfoLinks} />
           </div>
         </div>
         <aside className={`${styles.pcard} ${styles.hideSm}`}>
