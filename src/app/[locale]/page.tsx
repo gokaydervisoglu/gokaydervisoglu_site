@@ -39,7 +39,7 @@ export default async function Home({
   const recent = projects.slice(0, 3);
 
   return (
-    <main className={styles.wrap}>
+    <main className={`${styles.wrap} ${styles.home}`}>
       <Schema
         as="webPage"
         baseURL={baseURL}
