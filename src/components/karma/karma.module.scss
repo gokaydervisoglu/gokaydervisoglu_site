@@ -487,6 +487,11 @@ a.arow:hover b {
     flex-direction: column;
     justify-content: center;
     padding: 34px 0;
+
+    /* In a column, auto side margins would shrink the list to its text, so it keeps its full width as before. */
+    .recent {
+      width: 100%;
+    }
   }
 }
 
