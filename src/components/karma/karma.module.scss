@@ -945,3 +945,60 @@ a.achItem:hover {
 .wrap :where(section, article, div) {
   min-width: 0;
 }
+
+/* ---------- Liquid Glass (switches in src/lib/ui/glass-spots.ts) ---------- */
+
+/* Projects filters, desktop: the buttons share one track and the lens slides along it.
+   The selected look (dark pill, light text) is the highlight's, so the lens is that colour. */
+.filters.glassFilters {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-self: flex-start;
+  width: fit-content;
+  max-width: 100%;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--k-line2);
+  border-radius: 999px;
+  background: var(--k-surface);
+
+  button,
+  button[aria-pressed="true"] {
+    position: relative;
+    border-color: transparent;
+    background: transparent;
+  }
+
+  button[aria-pressed="true"] {
+    color: var(--k-btn-fg);
+  }
+
+  /* While the lens travels it is clear glass: the selected label reads as the others do. */
+  &[data-glass-traveling] button[aria-pressed="true"] {
+    color: var(--k-fg);
+  }
+
+  .glassHl {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    margin: 0;
+    opacity: 1;
+    border-radius: 999px;
+    background: var(--k-btn-bg);
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+  }
+
+  &[data-glass-moving] .glassHl {
+    opacity: 0;
+  }
+
+  .glassLabel {
+    position: relative;
+    z-index: 1;
+    font-weight: inherit;
+  }
+}
