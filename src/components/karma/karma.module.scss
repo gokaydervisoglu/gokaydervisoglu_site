@@ -826,9 +826,11 @@ a.achItem:hover {
     background: color-mix(in srgb, var(--page-background) 78%, transparent);
     backdrop-filter: blur(12px) saturate(1.5);
     -webkit-backdrop-filter: blur(12px) saturate(1.5);
-    margin: 0;
-    padding: 0;
-    max-width: 100%;
+    /* Edge to edge on the phone: the bar reaches past the page gutter on both sides, and the
+       same amount of padding keeps the tabs exactly where they were. */
+    margin: 0 calc(50% - 50vw);
+    padding: 0 calc(50vw - 50%);
+    max-width: none;
     overscroll-behavior-x: contain;
     scrollbar-width: none;
 
