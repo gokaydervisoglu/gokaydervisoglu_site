@@ -390,9 +390,12 @@ $sm: 760px;
   scroll-margin-top: 96px;
 }
 
+/* Experience and achievement rows share one left column, wide enough for the longest date on one line. */
+$rowDateCol: 190px;
+
 .xp {
   display: grid;
-  grid-template-columns: 150px minmax(0, 1fr);
+  grid-template-columns: $rowDateCol minmax(0, 1fr);
   gap: 20px;
   padding: 18px 0;
   border-bottom: 1px solid var(--k-line);
@@ -427,7 +430,7 @@ $sm: 760px;
 
 .arow {
   display: grid;
-  grid-template-columns: 150px minmax(0, 1fr);
+  grid-template-columns: $rowDateCol minmax(0, 1fr);
   gap: 20px;
   align-items: baseline;
   padding: 14px 0;
