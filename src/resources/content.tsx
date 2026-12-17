@@ -156,10 +156,10 @@ const about: About = {
     title: "Achievements",
     items: [
       {
-        title: "TEKNOFEST 5G Positioning",
-        description: "4th Place in Turkey",
-        year: "2025",
-        link: "/work/5g-localization-teknofest",
+        title: "SAYZEK Datathon",
+        description: "Top 10 Finalist",
+        year: "2024",
+        link: "/work/sayzek-datathon-2024",
       },
       {
         title: "TÜBİTAK 2209-A",
@@ -168,16 +168,16 @@ const about: About = {
         link: "/work/virtual-clothing-fitting-tubitak",
       },
       {
-        title: "SAYZEK Datathon",
-        description: "Top 10 Finalist",
-        year: "2024",
-        link: "/work/sayzek-datathon-2024",
-      },
-      {
         title: "IDEF Presentation",
         description: "UAV Fault Detection",
         year: "2025",
         link: "/work/idef-2025-uav-health-monitoring",
+      },
+      {
+        title: "TEKNOFEST 5G Positioning",
+        description: "4th Place in Turkey",
+        year: "2025",
+        link: "/work/5g-localization-teknofest",
       },
     ],
   },

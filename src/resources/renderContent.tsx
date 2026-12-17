@@ -31,7 +31,7 @@ function renderContent(t: TranslationFunction) {
     ),
   };
 
-  const achievementKeys = ["teknofest", "tubitak", "sayzek", "idef"];
+  const achievementKeys = ["sayzek", "tubitak", "idef", "teknofest"];
   const translatedAchievements = about.achievements && {
     ...about.achievements,
     title: t("about.achievements.title"),
