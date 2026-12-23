@@ -196,6 +196,13 @@
         "personal": "Kişisel projeler"
       },
       "projects": {
+        "e-commerce-platform": {
+          "title": "E-Ticaret Platformu",
+          "event": "Online satış altyapısı",
+          "metric": "Fastify",
+          "metricLabel": "Geliştiriliyor",
+          "desc": "Birden çok mağaza aynı altyapıya bağlanabilir. Her mağaza kendi alan adı, veritabanı ve ayarlarıyla çalışır."
+        },
         "shardstack": {
           "title": "ShardStack",
           "event": "Açık kaynak test aracı",

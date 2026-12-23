@@ -196,6 +196,13 @@
         "personal": "Personal projects"
       },
       "projects": {
+        "e-commerce-platform": {
+          "title": "E-Commerce Platform",
+          "event": "Online sales infrastructure",
+          "metric": "Fastify",
+          "metricLabel": "In development",
+          "desc": "Multiple stores can connect to the same infrastructure. Each store runs with its own domain, database and settings."
+        },
         "shardstack": {
           "title": "ShardStack",
           "event": "Open source testing tool",
