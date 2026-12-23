@@ -87,7 +87,7 @@ export default async function Home({
             </Link>
           ))}
         </div>
-        <Link href="/work" className={styles.link} style={{ marginTop: 14 }}>
+        <Link href="/work" className={styles.link}>
           {t("karma.home.allProjects", { count: projects.length })} <KIcon name="arrow" size={14} />
         </Link>
       </section>

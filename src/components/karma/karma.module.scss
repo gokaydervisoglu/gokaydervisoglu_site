@@ -227,6 +227,7 @@ $sm: 760px;
 
   .link {
     align-self: center;
+    margin-top: 14px;
   }
 }
 
@@ -485,16 +486,44 @@ a.arow:hover b {
 /* On a computer the home page's intro and recent projects sit together in the middle of the screen, between the menu and the footer. */
 @media (min-width: #{$sm + 1}) {
   .home {
+    /* The page fits one screen, footer included. --room runs from 0 (window 730px high) to 280px
+       (1010px and up): spacing is full size in a tall window and closes up as the window gets shorter.
+       A window too short for the content itself scrolls as usual. */
+    --room: clamp(0px, calc(100vh - 730px), 280px);
+
     align-self: stretch;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 34px 0;
+    padding: calc(var(--room) * 0.1214) 0;
+    /* Takes back part of the shared layout's 40px padding, on this page only. */
+    margin-top: calc(-28px + var(--room) * 0.1);
+    margin-bottom: calc(-32px + var(--room) * 0.1142);
+
+    .vhero {
+      padding: calc(var(--room) * 0.2) 0 calc(20px + var(--room) * 0.1);
+      gap: calc(12px + var(--room) * 0.0286);
+    }
 
     /* In a column, auto side margins would shrink the list to its text, so it keeps its full width as before. */
     .recent {
       width: 100%;
     }
+
+    .row {
+      padding: calc(8px + var(--room) * 0.0214) 0;
+    }
+
+    .recent .link {
+      margin-top: calc(8px + var(--room) * 0.0214);
+    }
+  }
+}
+
+/* In a short laptop window the longer Turkish heading goes on one line, like the English one, so the page still fits. */
+@media (min-width: 1120px) and (max-height: 729px) {
+  .home .vhero h1 {
+    max-width: none;
   }
 }
 
