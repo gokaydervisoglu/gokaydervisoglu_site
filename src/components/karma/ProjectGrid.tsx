@@ -5,7 +5,7 @@ import type { ProjectItem } from "./getProjectItems";
 import { ProjectCard } from "./ProjectCard";
 import styles from "./karma.module.scss";
 
-type Filter = "all" | "personal" | "ai" | "uav";
+type Filter = "all" | "ai" | "personal" | "commercial";
 
 export function ProjectGrid({
   projects,
@@ -41,7 +41,7 @@ export function ProjectGrid({
   };
   const count = (f: Filter) =>
     f === "all" ? projects.length : projects.filter((p) => p.category === f).length;
-  const filters = (["all", "ai", "uav", "personal"] as Filter[]).filter((f) => count(f) > 0);
+  const filters = (["all", "ai", "personal", "commercial"] as Filter[]).filter((f) => count(f) > 0);
 
   return (
     <>

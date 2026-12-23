@@ -196,8 +196,8 @@
       "filters": {
         "all": "Tümü",
         "ai": "Yapay Zekâ ve Görü",
-        "uav": "İHA ve Otonomi",
-        "personal": "Kişisel projeler"
+        "personal": "Kişisel projeler",
+        "commercial": "Ticari projeler"
       },
       "projects": {
         "e-commerce-platform": {
