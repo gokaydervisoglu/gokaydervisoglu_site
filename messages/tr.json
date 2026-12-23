@@ -196,6 +196,13 @@
         "personal": "Kişisel projeler"
       },
       "projects": {
+        "shardstack": {
+          "title": "ShardStack",
+          "event": "Açık kaynak test aracı",
+          "metric": "3",
+          "metricLabel": "veritabanı seçeneği",
+          "desc": "Playwright E2E testlerini paralel çalıştırır: her test grubuna ayrı geçici veritabanı, sunucu ve port. Supabase, MariaDB ve MySQL destekli."
+        },
         "easyqr": {
           "title": "EasyQR",
           "event": "QR menü platformu",

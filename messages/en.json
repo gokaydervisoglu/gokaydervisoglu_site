@@ -196,6 +196,13 @@
         "personal": "Personal projects"
       },
       "projects": {
+        "shardstack": {
+          "title": "ShardStack",
+          "event": "Open source testing tool",
+          "metric": "3",
+          "metricLabel": "database options",
+          "desc": "Runs Playwright E2E tests in parallel, giving each shard its own throwaway database, server and ports. Supports Supabase, MariaDB and MySQL."
+        },
         "easyqr": {
           "title": "EasyQR",
           "event": "QR menu platform",

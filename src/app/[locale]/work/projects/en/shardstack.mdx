@@ -1,0 +1,41 @@
+---
+title: "ShardStack — Parallel E2E Test Runner"
+publishedAt: "2026-12-14"
+summary: "An open source command-line tool that runs Playwright E2E tests in parallel. Each group of tests gets its own throwaway database, app server and ports, and everything is cleaned up afterwards."
+images: []
+team:
+  - name: "Gökay Dervişoğlu"
+    role: "Developer"
+    avatar: "/images/avatar.jpg"
+    linkedIn: "https://www.linkedin.com/in/gokaydervisoglu/"
+tags:
+  - "Node.js"
+  - "Playwright"
+  - "Docker"
+  - "Supabase"
+link: "https://github.com/gokaydervisoglu/shardstack"
+---
+
+## Overview
+
+ShardStack is an open source npm package that runs end-to-end (E2E) tests written with Playwright in parallel. Tests that write to a single shared database either have to wait in line or break each other. ShardStack splits the suite into shards and gives each one its own throwaway database, app server and ports, so tests that change data can safely run at the same time.
+
+## Key Features
+
+- **Three database options:** Supabase, MariaDB and MySQL. Each shard's database runs locally on Docker.
+- **Balanced shards:** Test files are distributed using the durations measured in earlier runs.
+- **Verified results:** A run only counts as green after checking that every planned test ran exactly once and every skipped test has a reason.
+- **Live database protection:** Environment variables and commands are checked up front, and only that shard's local database can be used.
+- **Live monitor:** A terminal view of each shard's progress, CPU and memory use.
+- **GitHub Action:** A ready-made Action that runs the same command in CI and writes a summary to GitHub.
+
+## Technologies Used
+
+- A **Node.js** command-line tool with no external runtime dependencies, plus **TypeScript** type definitions
+- **Playwright** for the tests, **Docker** for the throwaway environments
+- **Supabase CLI**, **MariaDB** and **MySQL**
+- **GitHub Actions** for unit tests
+
+## Links
+
+- [Source code on GitHub](https://github.com/gokaydervisoglu/shardstack)
