@@ -90,13 +90,17 @@
         "title": "Software Development",
         "description": "Frameworks and technologies I build web, mobile and backend applications with."
       },
-      "dataDevops": {
-        "title": "Databases & DevOps",
-        "description": "Databases, infrastructure and workflow tools I work with regularly."
+      "databases": {
+        "title": "Databases",
+        "description": "Databases I use in my projects."
       },
-      "testingAi": {
-        "title": "Testing & AI",
-        "description": "Test automation tools and AI frameworks I use, including basic CNN/LSTM applications."
+      "devopsTesting": {
+        "title": "DevOps & Testing",
+        "description": "Infrastructure, version control and test automation tools I use."
+      },
+      "ai": {
+        "title": "Artificial Intelligence",
+        "description": "AI frameworks I work with."
       }
     },
     "scheduleCall": "Schedule a call"

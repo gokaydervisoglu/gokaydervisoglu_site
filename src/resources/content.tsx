@@ -190,10 +190,6 @@ const about: About = {
         description: <>Programming languages I use for software development.</>,
         tags: [
           {
-            name: "Python",
-            icon: "python",
-          },
-          {
             name: "TypeScript",
           },
           {
@@ -201,20 +197,16 @@ const about: About = {
             icon: "javascript",
           },
           {
+            name: "Python",
+            icon: "python",
+          },
+          {
             name: "Java",
             icon: "java",
           },
           {
-            name: "C++",
-            icon: "cpp",
-          },
-          {
             name: "SQL",
             icon: "sql",
-          },
-          {
-            name: "C#",
-            icon: "csharp",
           },
         ],
         images: [],
@@ -240,28 +232,35 @@ const about: About = {
             name: "NestJS",
           },
           {
-            name: "FastAPI",
-          },
-          {
             name: "Flutter",
-          },
-          {
-            name: "REST API",
-            icon: "serverStack",
           },
         ],
         images: [],
       },
       {
-        title: "Databases & DevOps",
-        description: <>Databases, infrastructure and workflow tools I work with regularly.</>,
+        title: "Databases",
+        description: <>Databases I use in my projects.</>,
         tags: [
           {
             name: "PostgreSQL",
           },
           {
+            name: "MariaDB",
+          },
+          {
+            name: "Supabase",
+            icon: "supabase",
+          },
+          {
             name: "Redis",
           },
+        ],
+        images: [],
+      },
+      {
+        title: "DevOps & Testing",
+        description: <>Infrastructure, version control and test automation tools I use.</>,
+        tags: [
           {
             name: "Docker",
             icon: "docker",
@@ -279,30 +278,20 @@ const about: About = {
             icon: "recurrent",
           },
           {
-            name: "GitHub",
-            icon: "github",
+            name: "Playwright",
+            icon: "testing",
           },
           {
-            name: "Jira",
-            icon: "jira",
+            name: "Selenium",
+            icon: "selenium",
           },
         ],
         images: [],
       },
       {
-        title: "Testing & AI",
-        description: (
-          <>Test automation tools and AI frameworks I use, including basic CNN/LSTM applications.</>
-        ),
+        title: "Artificial Intelligence",
+        description: <>AI frameworks I work with.</>,
         tags: [
-          {
-            name: "Selenium",
-            icon: "selenium",
-          },
-          {
-            name: "Playwright",
-            icon: "testing",
-          },
           {
             name: "PyTorch",
             icon: "pytorch",
@@ -310,14 +299,6 @@ const about: About = {
           {
             name: "TensorFlow",
             icon: "tensorflow",
-          },
-          {
-            name: "CNN",
-            icon: "chip",
-          },
-          {
-            name: "LSTM",
-            icon: "recurrent",
           },
         ],
         images: [],

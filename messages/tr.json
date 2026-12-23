@@ -90,13 +90,17 @@
         "title": "Yazılım Geliştirme",
         "description": "Web, mobil ve backend uygulamaları geliştirirken kullandığım teknolojiler."
       },
-      "dataDevops": {
-        "title": "Veritabanı ve DevOps",
-        "description": "Düzenli olarak çalıştığım veritabanları, altyapı ve iş akışı araçları."
+      "databases": {
+        "title": "Veritabanı",
+        "description": "Projelerimde kullandığım veritabanları."
       },
-      "testingAi": {
-        "title": "Test ve Yapay Zekâ",
-        "description": "Kullandığım test otomasyon araçları ve temel CNN/LSTM uygulamaları dahil yapay zekâ çerçeveleri."
+      "devopsTesting": {
+        "title": "DevOps ve Test",
+        "description": "Kullandığım altyapı, sürüm kontrolü ve test otomasyon araçları."
+      },
+      "ai": {
+        "title": "Yapay Zekâ",
+        "description": "Çalıştığım yapay zekâ çerçeveleri."
       }
     },
     "scheduleCall": "Görüşme planla"
