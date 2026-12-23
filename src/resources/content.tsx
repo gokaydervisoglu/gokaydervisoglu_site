@@ -194,66 +194,56 @@ const about: About = {
             icon: "python",
           },
           {
-            name: "C++",
-            icon: "cpp",
+            name: "TypeScript",
+          },
+          {
+            name: "JavaScript",
+            icon: "javascript",
           },
           {
             name: "Java",
             icon: "java",
           },
           {
-            name: "C#",
-            icon: "csharp",
+            name: "C++",
+            icon: "cpp",
           },
           {
             name: "SQL",
             icon: "sql",
           },
-        ],
-        images: [],
-      },
-      {
-        title: "Tools & Systems",
-        description: <>Tools and systems I work with regularly.</>,
-        tags: [
           {
-            name: "Git",
-            icon: "git",
-          },
-          {
-            name: "GitHub",
-            icon: "github",
-          },
-          {
-            name: "Jira",
-            icon: "jira",
-          },
-          {
-            name: "CI/CD",
-            icon: "recurrent",
-          },
-          {
-            name: "Docker",
-            icon: "docker",
-          },
-          {
-            name: "Linux",
-            icon: "linux",
+            name: "C#",
+            icon: "csharp",
           },
         ],
         images: [],
       },
       {
-        title: "Test & Automation",
-        description: <>Test automation frameworks and API testing tools I use.</>,
+        title: "Software Development",
+        description: (
+          <>Frameworks and technologies I build web, mobile and backend applications with.</>
+        ),
         tags: [
           {
-            name: "Selenium",
-            icon: "selenium",
+            name: "Node.js",
           },
           {
-            name: "Playwright",
-            icon: "testing",
+            name: "React",
+            icon: "react",
+          },
+          {
+            name: "Next.js",
+            icon: "nextjs",
+          },
+          {
+            name: "NestJS",
+          },
+          {
+            name: "FastAPI",
+          },
+          {
+            name: "Flutter",
           },
           {
             name: "REST API",
@@ -263,9 +253,56 @@ const about: About = {
         images: [],
       },
       {
-        title: "Artificial Intelligence",
-        description: <>AI frameworks I work with, including basic CNN/LSTM applications.</>,
+        title: "Databases & DevOps",
+        description: <>Databases, infrastructure and workflow tools I work with regularly.</>,
         tags: [
+          {
+            name: "PostgreSQL",
+          },
+          {
+            name: "Redis",
+          },
+          {
+            name: "Docker",
+            icon: "docker",
+          },
+          {
+            name: "Linux",
+            icon: "linux",
+          },
+          {
+            name: "Git",
+            icon: "git",
+          },
+          {
+            name: "CI/CD",
+            icon: "recurrent",
+          },
+          {
+            name: "GitHub",
+            icon: "github",
+          },
+          {
+            name: "Jira",
+            icon: "jira",
+          },
+        ],
+        images: [],
+      },
+      {
+        title: "Testing & AI",
+        description: (
+          <>Test automation tools and AI frameworks I use, including basic CNN/LSTM applications.</>
+        ),
+        tags: [
+          {
+            name: "Selenium",
+            icon: "selenium",
+          },
+          {
+            name: "Playwright",
+            icon: "testing",
+          },
           {
             name: "PyTorch",
             icon: "pytorch",

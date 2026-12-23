@@ -86,17 +86,17 @@
         "title": "Programlama",
         "description": "Yazılım geliştirmede kullandığım programlama dilleri."
       },
-      "tools": {
-        "title": "Araçlar ve Sistemler",
-        "description": "Düzenli olarak çalıştığım araçlar ve sistemler."
+      "development": {
+        "title": "Yazılım Geliştirme",
+        "description": "Web, mobil ve backend uygulamaları geliştirirken kullandığım teknolojiler."
       },
-      "testAutomation": {
-        "title": "Test ve Otomasyon",
-        "description": "Kullandığım test otomasyon çerçeveleri ve API test araçları."
+      "dataDevops": {
+        "title": "Veritabanı ve DevOps",
+        "description": "Düzenli olarak çalıştığım veritabanları, altyapı ve iş akışı araçları."
       },
-      "artificialIntelligence": {
-        "title": "Yapay Zeka",
-        "description": "Temel CNN/LSTM uygulamaları dahil çalıştığım yapay zeka çerçeveleri."
+      "testingAi": {
+        "title": "Test ve Yapay Zekâ",
+        "description": "Kullandığım test otomasyon araçları ve temel CNN/LSTM uygulamaları dahil yapay zekâ çerçeveleri."
       }
     },
     "scheduleCall": "Görüşme planla"
