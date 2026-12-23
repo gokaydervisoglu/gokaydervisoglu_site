@@ -1,0 +1,41 @@
+---
+title: "ShardStack — Paralel E2E Test Aracı"
+publishedAt: "2026-12-14"
+summary: "Playwright E2E testlerini paralel çalıştıran açık kaynak bir komut satırı aracı. Her test grubuna kendi geçici veritabanını, uygulama sunucusunu ve portlarını açar, iş bitince hepsini temizler."
+images: []
+team:
+  - name: "Gökay Dervişoğlu"
+    role: "Geliştirici"
+    avatar: "/images/avatar.jpg"
+    linkedIn: "https://www.linkedin.com/in/gokaydervisoglu/"
+tags:
+  - "Node.js"
+  - "Playwright"
+  - "Docker"
+  - "Supabase"
+link: "https://github.com/gokaydervisoglu/shardstack"
+---
+
+## Genel Bakış
+
+ShardStack, Playwright ile yazılmış uçtan uca (E2E) testleri paralel çalıştıran açık kaynak bir npm paketidir. Veritabanına yazan testler tek bir ortak veritabanında koşunca ya sıraya girer ya da birbirini bozar. ShardStack testleri gruplara (shard) böler ve her gruba ayrı bir geçici veritabanı, ayrı bir uygulama sunucusu ve ayrı portlar verir; böylece veri değiştiren testler de aynı anda güvenle koşar.
+
+## Temel Özellikler
+
+- **Üç veritabanı seçeneği:** Supabase, MariaDB ve MySQL. Her shard'ın veritabanı yerelde, Docker üzerinde açılır.
+- **Dengeli dağıtım:** Test dosyaları, önceki koşularda ölçülen sürelere göre shard'lara paylaştırılır.
+- **Doğrulanan sonuç:** Planlanan her testin tam bir kez koştuğu ve atlanan testlerin gerekçeli olduğu kontrol edilmeden koşu başarılı sayılmaz.
+- **Canlı veritabanı koruması:** Ortam değişkenleri ve komutlar baştan denetlenir; yalnızca o shard'ın yerel veritabanına bağlanılır.
+- **Canlı izleme:** Terminalde shard'ların ilerlemesini, işlemci ve bellek kullanımını gösteren monitör.
+- **GitHub Action:** Aynı komutu CI'da çalıştırıp özetini GitHub'a yazan hazır Action.
+
+## Kullanılan Teknolojiler
+
+- Harici çalışma zamanı bağımlılığı olmayan **Node.js** komut satırı aracı ve **TypeScript** tip tanımları
+- Testler için **Playwright**, geçici ortamlar için **Docker**
+- **Supabase CLI**, **MariaDB** ve **MySQL**
+- Birim testleri için **GitHub Actions**
+
+## Bağlantılar
+
+- [GitHub'daki kaynak kodu](https://github.com/gokaydervisoglu/shardstack)

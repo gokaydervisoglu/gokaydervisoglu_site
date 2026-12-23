@@ -94,6 +94,7 @@ const getProjectIcon = (title: string): string => {
     return "document";
   if (lowerTitle.includes("deepfake") || lowerTitle.includes("cingöz")) return "grid";
   if (lowerTitle.includes("updateflow")) return "recurrent";
+  if (lowerTitle.includes("shardstack")) return "grid";
   if (lowerTitle.includes("ward")) return "person";
   if (lowerTitle.includes("comic") || lowerTitle.includes("çizgi roman")) return "book";
   if (lowerTitle.includes("sayzek") || lowerTitle.includes("datathon")) return "award";
