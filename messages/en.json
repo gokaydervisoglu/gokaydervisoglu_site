@@ -196,8 +196,8 @@
       "filters": {
         "all": "All",
         "ai": "AI & Vision",
-        "uav": "UAV & Autonomy",
-        "personal": "Personal projects"
+        "personal": "Personal projects",
+        "commercial": "Commercial projects"
       },
       "projects": {
         "e-commerce-platform": {

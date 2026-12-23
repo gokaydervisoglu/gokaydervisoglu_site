@@ -57,8 +57,8 @@ export default async function Work({
         labels={{
           all: t("karma.work.filters.all"),
           personal: t("karma.work.filters.personal"),
+          commercial: t("karma.work.filters.commercial"),
           ai: t("karma.work.filters.ai"),
-          uav: t("karma.work.filters.uav"),
         }}
       >
         <div className={styles.workTitle}>
