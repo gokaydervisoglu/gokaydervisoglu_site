@@ -86,17 +86,21 @@
         "title": "Programming",
         "description": "Programming languages I use for software development."
       },
-      "tools": {
-        "title": "Tools & Systems",
-        "description": "Tools and systems I work with regularly."
+      "development": {
+        "title": "Software Development",
+        "description": "Frameworks and technologies I build web, mobile and backend applications with."
       },
-      "testAutomation": {
-        "title": "Test & Automation",
-        "description": "Test automation frameworks and API testing tools I use."
+      "databases": {
+        "title": "Databases",
+        "description": "Databases I use in my projects."
       },
-      "artificialIntelligence": {
+      "devopsTesting": {
+        "title": "DevOps & Testing",
+        "description": "Infrastructure, version control and test automation tools I use."
+      },
+      "ai": {
         "title": "Artificial Intelligence",
-        "description": "AI frameworks I work with, including basic CNN/LSTM applications."
+        "description": "AI frameworks I work with."
       }
     },
     "scheduleCall": "Schedule a call"

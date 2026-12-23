@@ -190,20 +190,19 @@ const about: About = {
         description: <>Programming languages I use for software development.</>,
         tags: [
           {
+            name: "TypeScript",
+          },
+          {
+            name: "JavaScript",
+            icon: "javascript",
+          },
+          {
             name: "Python",
             icon: "python",
           },
           {
-            name: "C++",
-            icon: "cpp",
-          },
-          {
             name: "Java",
             icon: "java",
-          },
-          {
-            name: "C#",
-            icon: "csharp",
           },
           {
             name: "SQL",
@@ -213,25 +212,55 @@ const about: About = {
         images: [],
       },
       {
-        title: "Tools & Systems",
-        description: <>Tools and systems I work with regularly.</>,
+        title: "Software Development",
+        description: (
+          <>Frameworks and technologies I build web, mobile and backend applications with.</>
+        ),
         tags: [
           {
-            name: "Git",
-            icon: "git",
+            name: "Node.js",
           },
           {
-            name: "GitHub",
-            icon: "github",
+            name: "React",
+            icon: "react",
           },
           {
-            name: "Jira",
-            icon: "jira",
+            name: "Next.js",
+            icon: "nextjs",
           },
           {
-            name: "CI/CD",
-            icon: "recurrent",
+            name: "NestJS",
           },
+          {
+            name: "Flutter",
+          },
+        ],
+        images: [],
+      },
+      {
+        title: "Databases",
+        description: <>Databases I use in my projects.</>,
+        tags: [
+          {
+            name: "PostgreSQL",
+          },
+          {
+            name: "MariaDB",
+          },
+          {
+            name: "Supabase",
+            icon: "supabase",
+          },
+          {
+            name: "Redis",
+          },
+        ],
+        images: [],
+      },
+      {
+        title: "DevOps & Testing",
+        description: <>Infrastructure, version control and test automation tools I use.</>,
+        tags: [
           {
             name: "Docker",
             icon: "docker",
@@ -240,31 +269,28 @@ const about: About = {
             name: "Linux",
             icon: "linux",
           },
-        ],
-        images: [],
-      },
-      {
-        title: "Test & Automation",
-        description: <>Test automation frameworks and API testing tools I use.</>,
-        tags: [
           {
-            name: "Selenium",
-            icon: "selenium",
+            name: "Git",
+            icon: "git",
+          },
+          {
+            name: "CI/CD",
+            icon: "recurrent",
           },
           {
             name: "Playwright",
             icon: "testing",
           },
           {
-            name: "REST API",
-            icon: "serverStack",
+            name: "Selenium",
+            icon: "selenium",
           },
         ],
         images: [],
       },
       {
         title: "Artificial Intelligence",
-        description: <>AI frameworks I work with, including basic CNN/LSTM applications.</>,
+        description: <>AI frameworks I work with.</>,
         tags: [
           {
             name: "PyTorch",
@@ -273,14 +299,6 @@ const about: About = {
           {
             name: "TensorFlow",
             icon: "tensorflow",
-          },
-          {
-            name: "CNN",
-            icon: "chip",
-          },
-          {
-            name: "LSTM",
-            icon: "recurrent",
           },
         ],
         images: [],

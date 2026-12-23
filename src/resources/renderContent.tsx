@@ -101,7 +101,7 @@ function renderContent(t: TranslationFunction) {
       ...about.technical,
       title: t("about.technical.title"),
       skills: about.technical.skills.map((skill, index) => {
-        const groupKeys = ["programming", "tools", "testAutomation", "artificialIntelligence"];
+        const groupKeys = ["programming", "development", "databases", "devopsTesting", "ai"];
         const key = groupKeys[index] ?? `skill${index}`;
         return {
           ...skill,
