@@ -3,6 +3,7 @@
 export type ProjectCategory = "personal" | "ai" | "uav";
 
 export const projectCategories: Record<string, ProjectCategory> = {
+  "e-commerce-platform": "personal",
   shardstack: "personal",
   easyqr: "ai",
   updateflow: "personal",

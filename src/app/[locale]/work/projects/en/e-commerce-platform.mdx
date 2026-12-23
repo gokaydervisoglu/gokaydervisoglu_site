@@ -1,0 +1,35 @@
+---
+title: "E-Commerce Platform"
+publishedAt: "2026-12-18"
+summary: "An e-commerce platform that lets multiple stores connect to the same infrastructure. Each store runs with its own domain, database and settings. Currently in development."
+images: []
+team:
+  - name: "Gökay Dervişoğlu"
+    role: "Developer"
+    avatar: "/images/avatar.jpg"
+    linkedIn: "https://www.linkedin.com/in/gokaydervisoglu/"
+tags:
+  - "React"
+  - "Fastify"
+  - "MariaDB"
+  - "Docker"
+---
+
+## Overview
+
+E-Commerce Platform is being developed so that multiple stores can connect to the same infrastructure and sell through their own site and admin panel. I am moving an existing e-commerce codebase to this structure: modernizing the backend, isolating stores from each other, and improving the payment and shipping integrations, database migrations and testing. The project is in active development.
+
+## Key Features
+
+- **Multiple stores:** Stores share the same application, while each one has its own domain, database, files and settings.
+- **Storefront:** Product listings, cart, checkout, customer accounts, order tracking and a blog.
+- **Admin panel:** Screens for products, stock, orders, returns, customers, campaigns and reports.
+- **Integrations:** Online payment, shipping, invoicing and marketplace connections.
+- **Automated tests:** Every code change runs API and browser tests, and also checks that stores cannot reach each other's data.
+
+## Technologies Used
+
+- **React**, **TypeScript**, **Vite** and **Tailwind CSS** for the storefront and admin panel
+- **Node.js**, **Fastify** and **Prisma** for the API
+- **MariaDB** for the database, **Docker** for the environments
+- **Playwright** for tests, **GitHub Actions** for CI
