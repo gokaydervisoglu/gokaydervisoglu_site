@@ -162,7 +162,7 @@ export default async function Project({
         </Heading>
 
         <Text variant="body-default-s" onBackground="neutral-weak">
-          {post.metadata.publishedAt && formatDate(post.metadata.publishedAt)}
+          {post.metadata.publishedAt && formatDate(post.metadata.publishedAt, false, locale)}
         </Text>
       </Column>
 
