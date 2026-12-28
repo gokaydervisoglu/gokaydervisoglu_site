@@ -1,10 +1,20 @@
+import "@once-ui-system/core/css/styles.css";
+import "@once-ui-system/core/css/tokens.css";
+import "@/resources/custom.css";
+
+import classNames from "classnames";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
+
 import { routing } from "@/i18n/routing";
-import { renderContent } from "@/resources";
-import { Header, Footer, RouteGuard } from "@/components";
-import { Flex } from "@once-ui-system/core";
+import { fonts, renderContent, style } from "@/resources";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { RouteGuard } from "@/components/RouteGuard";
+import { PageBackground } from "@/components/PageBackground";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -39,18 +49,83 @@ export default async function LocaleLayout({
   }
 
   setRequestLocale(locale);
-  const messages = await getMessages();
+  const messages = await getMessages({ locale });
+  const clientMessages = {
+    nav: messages.nav,
+    karma: {
+      nav: (messages.karma as Record<string, unknown> | undefined)?.nav,
+    },
+  };
+
+  const themeConfig = {
+    brand: style.brand,
+    accent: style.accent,
+    neutral: style.neutral,
+    solid: style.solid,
+    "solid-style": style.solidStyle,
+    border: style.border,
+    surface: style.surface,
+    transition: style.transition,
+    scaling: style.scaling,
+  };
 
   return (
-    <NextIntlClientProvider messages={messages}>
-      <Flex fillWidth minHeight="16" s={{ hide: true }} />
-      <Header />
-      <Flex zIndex={0} fillWidth padding="l" horizontal="center" flex={1}>
-        <Flex horizontal="center" fillWidth minHeight="0">
-          <RouteGuard>{children}</RouteGuard>
-        </Flex>
-      </Flex>
-      <Footer />
-    </NextIntlClientProvider>
+    <html
+      lang={locale}
+      suppressHydrationWarning
+      className={classNames(fonts.body.variable, fonts.code.variable)}
+    >
+      <head>
+        <link rel="icon" href="/favicon.ico" sizes="any" />
+        <script
+          id="theme-init"
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                try {
+                  const root = document.documentElement;
+                  const config = ${JSON.stringify(themeConfig)};
+                  Object.entries(config).forEach(([key, value]) => {
+                    root.setAttribute('data-' + key, value);
+                  });
+                  const resolveTheme = (themeValue) => {
+                    if (!themeValue || themeValue === 'system') {
+                      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                    }
+                    return themeValue;
+                  };
+                  const savedTheme = localStorage.getItem('data-theme');
+                  root.setAttribute('data-theme', resolveTheme(savedTheme));
+                  Object.keys(config).forEach(key => {
+                    const value = localStorage.getItem('data-' + key);
+                    if (value) {
+                      root.setAttribute('data-' + key, value);
+                    }
+                  });
+                } catch (e) {
+                  console.error('Failed to initialize theme:', e);
+                  document.documentElement.setAttribute('data-theme', 'dark');
+                }
+              })();
+            `,
+          }}
+        />
+      </head>
+      <body className="appBody">
+        <PageBackground />
+        <NextIntlClientProvider messages={clientMessages}>
+          <div className="appTopSpacer" aria-hidden="true" />
+          <Header />
+          <div className="appMain">
+            <div className="appMainInner">
+              <RouteGuard>{children}</RouteGuard>
+            </div>
+          </div>
+          <Footer />
+        </NextIntlClientProvider>
+        <Analytics />
+        <SpeedInsights />
+      </body>
+    </html>
   );
 }

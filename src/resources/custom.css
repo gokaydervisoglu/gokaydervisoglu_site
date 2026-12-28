@@ -55,6 +55,8 @@
 /* Karma design tokens (light / dark) */
 :root,
 [data-theme="light"] {
+  --font-heading: var(--font-body);
+  --font-label: var(--font-body);
   --k-surface: #ffffff;
   --k-card: #f6f6f6;
   --k-fg: #111111;
@@ -92,4 +94,95 @@
 html,
 body {
   overflow-x: clip;
+}
+
+.appBody {
+  background: var(--page-background);
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+
+.appTopSpacer {
+  width: 100%;
+  min-height: 16px;
+}
+
+@media (max-width: 768px) {
+  .appTopSpacer {
+    display: none;
+  }
+}
+
+.appMain {
+  z-index: 0;
+  width: 100%;
+  padding: var(--responsive-space-l);
+  display: flex;
+  justify-content: center;
+  flex: 1;
+  box-sizing: border-box;
+}
+
+.appMainInner {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  min-height: 0;
+}
+
+.pageBg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.pageBgMask {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  mask-size: 100% 100%;
+  -webkit-mask-size: 100% 100%;
+  mask-image: radial-gradient(
+    var(--mask-radius) at var(--mask-position-x) var(--mask-position-y),
+    black 0%,
+    transparent 100%
+  );
+  -webkit-mask-image: radial-gradient(
+    var(--mask-radius) at var(--mask-position-x) var(--mask-position-y),
+    black 0%,
+    transparent 100%
+  );
+}
+
+.pageBgGradient {
+  position: absolute;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse var(--gradient-width) var(--gradient-height) at var(--gradient-position-x)
+      var(--gradient-position-y),
+    var(--gradient-color-start),
+    var(--gradient-color-end)
+  );
+  width: 400%;
+  height: 400%;
+  left: -150%;
+  top: -150%;
+  transform: rotate(var(--gradient-tilt));
+  transform-origin: center;
+}
+
+.pageBgDots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(var(--dots-color) 1px, var(--static-transparent) 1px);
+  background-size: var(--dots-size) var(--dots-size);
 }

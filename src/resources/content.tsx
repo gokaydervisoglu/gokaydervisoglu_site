@@ -1,5 +1,4 @@
 import { About, Blog, Gallery, Home, Newsletter, Person, Social, Work } from "@/types";
-import { Line, Row, Text } from "@once-ui-system/core";
 
 const person: Person = {
   firstName: "Gökay",
@@ -53,25 +52,20 @@ const home: Home = {
   featured: {
     display: false,
     title: (
-      <Row gap="12" vertical="center">
-        <strong className="ml-4">Projects</strong>{" "}
-        <Line background="brand-alpha-strong" vert height="20" />
-        <Text marginRight="4" onBackground="brand-medium">
-          Featured work
-        </Text>
-      </Row>
+      <span style={{ display: "inline-flex", alignItems: "center", gap: 12 }}>
+        <strong>Projects</strong>
+        <span aria-hidden="true">|</span>
+        <span>Featured work</span>
+      </span>
     ),
     href: "/work",
   },
   subline: (
     <>
-      I'm a{" "}
-      <Text as="span" size="xl" weight="strong">
-        Computer Engineer
-      </Text>{" "}
-      with hands-on experience in software development and system design. I have worked on web
-      services, backend systems, software testing processes, and system integration, and developed
-      various engineering projects in artificial intelligence and computer vision.
+      I'm a <strong>Computer Engineer</strong> with hands-on experience in software development and
+      system design. I have worked on web services, backend systems, software testing processes, and
+      system integration, and developed various engineering projects in artificial intelligence and
+      computer vision.
     </>
   ),
 };

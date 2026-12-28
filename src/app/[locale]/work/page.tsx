@@ -1,4 +1,4 @@
-import { Meta, Schema } from "@once-ui-system/core";
+import { generatePageMetadata, JsonLdSchema } from "@/lib/seo";
 import { baseURL, renderContent } from "@/resources";
 import { person } from "@/resources";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -15,7 +15,7 @@ export async function generateMetadata({
   const t = await getTranslations({ locale });
   const { work } = renderContent(t);
 
-  return Meta.generate({
+  return generatePageMetadata({
     title: work.title,
     description: work.description,
     baseURL: baseURL,
@@ -38,7 +38,7 @@ export default async function Work({
 
   return (
     <main className={styles.wrap}>
-      <Schema
+      <JsonLdSchema
         as="webPage"
         baseURL={baseURL}
         path={work.path}

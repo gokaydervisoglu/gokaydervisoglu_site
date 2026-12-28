@@ -13,7 +13,7 @@ export function ProjectCard({
 }) {
   const Heading = headingLevel;
   return (
-    <Link href={`/work/${project.slug}`} className={styles.pr}>
+    <Link href={`/work/${project.slug}`} className={styles.pr} prefetch={false}>
       <span className={styles.prm}>
         <b>{project.metric}</b>
         <span>{project.metricLabel}</span>

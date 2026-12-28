@@ -32,9 +32,14 @@ const csp = [
 const nextConfig = {
   poweredByHeader: false,
   productionBrowserSourceMaps: false,
+  compress: true,
   pageExtensions: ["ts", "tsx", "md", "mdx"],
   transpilePackages: ["next-mdx-remote"],
+  experimental: {
+    optimizePackageImports: ["react-icons"],
+  },
   images: {
+    formats: ["image/avif", "image/webp"],
     remotePatterns: [
       {
         protocol: "https",

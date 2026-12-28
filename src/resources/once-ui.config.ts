@@ -41,20 +41,8 @@ const display: DisplayConfig = {
 import { Geist } from "next/font/google";
 import { Geist_Mono } from "next/font/google";
 
-const heading = Geist({
-  variable: "--font-heading",
-  subsets: ["latin"],
-  display: "swap",
-});
-
 const body = Geist({
   variable: "--font-body",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const label = Geist({
-  variable: "--font-label",
   subsets: ["latin"],
   display: "swap",
 });
@@ -66,9 +54,9 @@ const code = Geist_Mono({
 });
 
 const fonts: FontsConfig = {
-  heading: heading,
+  heading: body,
   body: body,
-  label: label,
+  label: body,
   code: code,
 };
 

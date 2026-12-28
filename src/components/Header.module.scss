@@ -1,68 +1,167 @@
 @use "./breakpoints.scss" as breakpoints;
 
-.mask {
-    pointer-events: none;
-    backdrop-filter: blur(0.5rem);
-    background: linear-gradient(to bottom, var(--page-background), var(--static-transparent));
-    mask-image: linear-gradient(rgba(0,0,0) 25%, rgba(0, 0, 0, 0) 100%);
-    mask-size: 100% 100%;
+.fadeTop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  z-index: 9;
+  pointer-events: none;
+  backdrop-filter: blur(0.5rem);
+  -webkit-backdrop-filter: blur(0.5rem);
+  background: linear-gradient(180deg, var(--page-background), transparent);
+  mask-image: linear-gradient(180deg, black 20%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, black 20%, transparent 100%);
 }
 
-.mobileLangButton {
-    display: none;
-    background-color: var(--page-background) !important;
-    color: var(--neutral-on-background-strong) !important;
-    border: 1px solid var(--neutral-alpha-weak) !important;
-    box-shadow: var(--shadow-l) !important;
-    padding: 8px !important;
-    min-width: 40px !important;
-    min-height: 40px !important;
-    position: fixed !important;
-    right: 0 !important;
-    z-index: 11 !important;
-    cursor: pointer !important;
-    border-top-left-radius: var(--radius-m) !important;
-    border-bottom-left-radius: var(--radius-m) !important;
-    border-top-right-radius: 0 !important;
-    border-bottom-right-radius: 0 !important;
-    align-items: center !important;
-    justify-content: center !important;
+.fadeBottom {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  z-index: 9;
+  pointer-events: none;
+  backdrop-filter: blur(0.5rem);
+  -webkit-backdrop-filter: blur(0.5rem);
+  background: linear-gradient(0deg, var(--page-background), transparent);
+  mask-image: linear-gradient(0deg, black 20%, transparent 100%);
+  -webkit-mask-image: linear-gradient(0deg, black 20%, transparent 100%);
+}
+
+.position {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: var(--static-space-8);
+  box-sizing: border-box;
+  font-family: var(--font-body);
+}
+
+.sideLeft,
+.sideRight {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  font-size: var(--font-size-body-s, 0.875rem);
+  color: var(--neutral-on-background-strong);
+}
+
+.sideLeft {
+  justify-content: flex-start;
+  padding-left: var(--static-space-12);
+}
+
+.sideRight {
+  justify-content: flex-end;
+  padding-right: var(--static-space-12);
+  font-variant-numeric: tabular-nums;
+}
+
+.center {
+  display: flex;
+  justify-content: center;
+  flex: 1;
+}
+
+.pill {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  background: var(--page-background);
+  border: 1px solid var(--neutral-alpha-weak);
+  border-radius: var(--radius-m-4);
+  box-shadow: var(--shadow-l);
+}
+
+.navBar {
+  gap: 4px;
+  position: relative;
+  z-index: 1;
+}
+
+.divider {
+  width: 1px;
+  height: 24px;
+  background: var(--neutral-alpha-medium);
+  flex-shrink: 0;
+}
+
+.navBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 32px;
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-m);
+  background: transparent;
+  color: var(--neutral-on-background-strong);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+
+  &:hover,
+  &:focus-visible {
+    background: var(--neutral-alpha-weak);
+    border-color: var(--neutral-alpha-weak);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--k-accent);
+    outline-offset: 1px;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  svg {
+    flex-shrink: 0;
+  }
+}
+
+.navIconBtn {
+  width: 32px;
+  padding: 0;
+}
+
+.navBtnSelected {
+  background: var(--neutral-alpha-medium);
+  border-color: var(--neutral-alpha-weak);
 }
 
 @media (max-width: breakpoints.$s) {
-    /* The top header is replaced by MobileNav on small screens */
-    .position {
-        display: none !important;
-    }
+  .fadeTop {
+    display: none;
+  }
 
-    .mask {
-        transform: rotate(180deg);
-        bottom: 0;
-    }
+  .fadeBottom {
+    display: block;
+  }
 
-    .mobileLangButton {
-        display: none !important;
-        top: auto !important;
-        bottom: calc(var(--static-space-24) + 76px) !important;
-        min-width: 52px !important;
-        min-height: 52px !important;
-        padding: 12px 10px !important;
-        font-size: 0.9rem !important;
-        letter-spacing: 0.03em !important;
-    }
-
-    .navBar {
-        padding: 6px !important;
-
-        button {
-            min-width: 44px !important;
-            min-height: 44px !important;
-            padding: 0 8px !important;
-
-            svg {
-                width: 20px !important;
-                height: 20px !important;
-            }
-        }
-    }
+  /* The top header is replaced by MobileNav on small screens */
+  .position {
+    display: none;
+  }
 }

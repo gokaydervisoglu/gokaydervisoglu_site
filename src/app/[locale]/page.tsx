@@ -1,4 +1,4 @@
-import { Meta, Schema } from "@once-ui-system/core";
+import { generatePageMetadata, JsonLdSchema } from "@/lib/seo";
 import { baseURL, renderContent } from "@/resources";
 import { person } from "@/resources";
 import { Link } from "@/i18n/routing";
@@ -16,7 +16,7 @@ export async function generateMetadata({
   const t = await getTranslations({ locale });
   const { home } = renderContent(t);
 
-  return Meta.generate({
+  return generatePageMetadata({
     title: home.title,
     description: home.description,
     baseURL: baseURL,
@@ -40,7 +40,7 @@ export default async function Home({
 
   return (
     <main className={`${styles.wrap} ${styles.home}`}>
-      <Schema
+      <JsonLdSchema
         as="webPage"
         baseURL={baseURL}
         path={home.path}
@@ -56,11 +56,6 @@ export default async function Home({
 
       <section className={styles.vhero}>
         <h1>{t("home.headline")}</h1>
-        <p>
-          {t("home.sublinePre")}
-          <strong>{t("home.sublineStrong")}</strong>
-          {t("home.sublinePost")}
-        </p>
         <div className={styles.actions}>
           <Link href="/work" className={`${styles.btn} ${styles.btnPri}`}>
             {t("home.viewProjects")} <KIcon name="arrow" />
@@ -75,7 +70,12 @@ export default async function Home({
         <h2 className={styles.h2}>{t("karma.home.recentProjects")}</h2>
         <div>
           {recent.map((project) => (
-            <Link key={project.slug} href={`/work/${project.slug}`} className={styles.row}>
+            <Link
+              key={project.slug}
+              href={`/work/${project.slug}`}
+              className={styles.row}
+              prefetch={false}
+            >
               <span className={styles.rowDate}>{project.date}</span>
               <span className={styles.rowMain}>
                 <span className={styles.rowTitle}>{project.title}</span>

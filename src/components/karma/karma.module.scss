@@ -64,6 +64,16 @@ $sm: 760px;
   border: 0;
   cursor: pointer;
   font-family: inherit;
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+
+  &:active {
+    transform: scale(0.985);
+  }
 }
 
 .btnPri {
@@ -133,9 +143,25 @@ $sm: 760px;
   align-items: center;
   padding: 14px 0;
   border-bottom: 1px solid var(--k-line);
+  transition:
+    background-color 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 
-  &:hover .rowTitle {
-    color: var(--k-accent);
+  svg {
+    transition:
+      transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover .rowTitle {
+      color: var(--k-accent);
+    }
+
+    &:hover svg {
+      transform: translateX(3px);
+      color: var(--k-accent);
+    }
   }
 }
 
@@ -155,7 +181,7 @@ $sm: 760px;
 
 .rowTitle {
   font-weight: 600;
-  transition: color 0.15s;
+  transition: color 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .muted {
@@ -173,6 +199,17 @@ $sm: 760px;
   font-size: 14px;
   font-weight: 600;
   color: var(--k-accent) !important;
+  transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+
+  svg {
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover svg {
+      transform: translateX(3px);
+    }
+  }
 }
 
 .onlySm {
@@ -342,6 +379,7 @@ $sm: 760px;
 
 .ph {
   width: 100%;
+  height: auto;
   aspect-ratio: 4 / 5;
   border-radius: 20px;
   border: 1px solid var(--k-line);
@@ -502,7 +540,7 @@ a.arow:hover b {
 
     .vhero {
       padding: calc(var(--room) * 0.2) 0 calc(20px + var(--room) * 0.1);
-      gap: calc(12px + var(--room) * 0.0286);
+      gap: calc(22px + var(--room) * 0.0286);
     }
 
     /* In a column, auto side margins would shrink the list to its text, so it keeps its full width as before. */
@@ -576,6 +614,15 @@ a.arow:hover b {
     font-weight: 500;
     cursor: pointer;
     font-family: inherit;
+    transition:
+      transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+
+    &:active {
+      transform: scale(0.985);
+    }
   }
 
   button[aria-pressed="true"] {
@@ -608,7 +655,9 @@ a.arow:hover b {
   border-bottom: 1px solid var(--k-line);
   color: var(--k-fg);
   text-decoration: none;
-  transition: background 0.15s;
+  transition:
+    background-color 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Hover only for a real mouse or trackpad. On a phone the browser treats a touch as a hover
      and keeps it, so a row you only scrolled past looked chosen. */
@@ -619,6 +668,7 @@ a.arow:hover b {
 
     &:hover .prar {
       color: var(--k-accent);
+      transform: translateX(3px);
     }
   }
 
@@ -663,7 +713,9 @@ a.arow:hover b {
 .prar {
   display: flex;
   color: var(--k-muted);
-  transition: color 0.15s;
+  transition:
+    color 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* "Related projects" under a project page */
@@ -804,7 +856,19 @@ a.arow:hover b {
 /* ---------- Mobile ---------- */
 @media (max-width: $sm) {
   .wrap {
-    padding: 0 0 40px;
+    padding: 28px 0 40px;
+  }
+
+  .home {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 28px 0;
+
+    .recent {
+      width: 100%;
+    }
   }
 
   .hideSm {
@@ -816,8 +880,8 @@ a.arow:hover b {
   }
 
   .vhero {
-    padding: 28px 0 32px;
-    gap: 16px;
+    padding: 0 0 32px;
+    gap: 20px;
 
     h1 {
       font-size: 40px;
@@ -836,6 +900,7 @@ a.arow:hover b {
   }
 
   .ahero {
+    padding: 0 0 8px;
     gap: 16px;
   }
 
@@ -867,8 +932,49 @@ a.arow:hover b {
   }
 
   .pinfo {
-    gap: 2px 8px;
-    font-size: 13px;
+    flex-wrap: nowrap;
+    gap: 0 5px;
+    font-size: clamp(10.5px, 2.85vw, 12.5px);
+    line-height: 1.3;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .pinfoItem {
+    gap: 4px;
+    flex-shrink: 0;
+
+    svg {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+    }
+  }
+
+  .pinfoDot {
+    flex-shrink: 0;
+  }
+
+  .pinfoLinks {
+    gap: 0;
+    margin-left: -2px;
+    flex-shrink: 0;
+
+    .ico {
+      width: 24px;
+      height: 28px;
+      border-radius: 8px;
+    }
+
+    svg {
+      width: 15px;
+      height: 15px;
+    }
   }
 
   .abody {
@@ -964,6 +1070,10 @@ a.arow:hover b {
     gap: 12px;
   }
 
+  .workHead {
+    padding-top: 0;
+  }
+
   .workHead h1 {
     font-size: 34px;
   }
@@ -1016,7 +1126,7 @@ a.arow:hover b {
   }
 
   .contact {
-    padding-top: 16px;
+    padding-top: 0;
     gap: 28px;
   }
 
@@ -1036,4 +1146,185 @@ a.arow:hover b {
 
 .wrap :where(section, article, div) {
   min-width: 0;
+}
+
+/* ---------- Soft page & card transitions ---------- */
+.pageShell,
+.pageEnter {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+@keyframes softEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes softRowEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.pageEnter {
+  animation: softEnter 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  .recent .row,
+  .plist .pr,
+  .xp,
+  .arow,
+  .drow {
+    animation: softRowEnter 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .recent .row:nth-child(1),
+  .plist .pr:nth-child(1),
+  .xp:nth-child(1),
+  .arow:nth-child(1),
+  .drow:nth-child(1) {
+    animation-delay: 28ms;
+  }
+
+  .recent .row:nth-child(2),
+  .plist .pr:nth-child(2),
+  .xp:nth-child(2),
+  .arow:nth-child(2),
+  .drow:nth-child(2) {
+    animation-delay: 56ms;
+  }
+
+  .recent .row:nth-child(3),
+  .plist .pr:nth-child(3),
+  .xp:nth-child(3),
+  .arow:nth-child(3),
+  .drow:nth-child(3) {
+    animation-delay: 84ms;
+  }
+
+  .recent .row:nth-child(4),
+  .plist .pr:nth-child(4),
+  .xp:nth-child(4),
+  .arow:nth-child(4),
+  .drow:nth-child(4) {
+    animation-delay: 112ms;
+  }
+
+  .recent .row:nth-child(5),
+  .plist .pr:nth-child(5),
+  .xp:nth-child(5),
+  .arow:nth-child(5),
+  .drow:nth-child(5) {
+    animation-delay: 140ms;
+  }
+
+  .recent .row:nth-child(6),
+  .plist .pr:nth-child(6),
+  .xp:nth-child(6),
+  .arow:nth-child(6),
+  .drow:nth-child(6) {
+    animation-delay: 168ms;
+  }
+
+  .recent .row:nth-child(7),
+  .plist .pr:nth-child(7),
+  .xp:nth-child(7),
+  .arow:nth-child(7),
+  .drow:nth-child(7) {
+    animation-delay: 196ms;
+  }
+
+  .recent .row:nth-child(n + 8),
+  .plist .pr:nth-child(n + 8),
+  .xp:nth-child(n + 8),
+  .arow:nth-child(n + 8),
+  .drow:nth-child(n + 8) {
+    animation-delay: 224ms;
+  }
+
+  .form {
+    animation: softRowEnter 0.4s cubic-bezier(0.22, 1, 0.36, 1) 60ms both;
+  }
+}
+
+.plistFilterEnter {
+  .pr {
+    animation: softRowEnter 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .pr:nth-child(1) {
+    animation-delay: 0ms;
+  }
+
+  .pr:nth-child(2) {
+    animation-delay: 26ms;
+  }
+
+  .pr:nth-child(3) {
+    animation-delay: 52ms;
+  }
+
+  .pr:nth-child(4) {
+    animation-delay: 78ms;
+  }
+
+  .pr:nth-child(5) {
+    animation-delay: 104ms;
+  }
+
+  .pr:nth-child(6) {
+    animation-delay: 130ms;
+  }
+
+  .pr:nth-child(7) {
+    animation-delay: 156ms;
+  }
+
+  .pr:nth-child(n + 8) {
+    animation-delay: 182ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pageEnter,
+  .pageEnter .recent .row,
+  .pageEnter .plist .pr,
+  .pageEnter .xp,
+  .pageEnter .arow,
+  .pageEnter .drow,
+  .pageEnter .form,
+  .plistFilterEnter .pr {
+    animation: none !important;
+  }
+
+  .btn,
+  .row,
+  .row svg,
+  .rowTitle,
+  .link,
+  .link svg,
+  .filters button,
+  .pr,
+  .prar {
+    transition: none !important;
+  }
+
+  .btn:active,
+  .filters button:active,
+  .row:hover svg,
+  .link:hover svg,
+  .pr:hover .prar {
+    transform: none !important;
+  }
 }

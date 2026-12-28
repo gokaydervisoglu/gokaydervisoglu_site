@@ -2,7 +2,7 @@
 
 import { usePathname } from "@/i18n/routing";
 import { routes } from "@/resources";
-import NotFound from "@/app/not-found";
+import { NotFoundView } from "@/components/NotFoundView";
 
 interface RouteGuardProps {
   children: React.ReactNode;
@@ -30,7 +30,7 @@ const RouteGuard: React.FC<RouteGuardProps> = ({ children }) => {
   // Decided during render (not in an effect) so that pages are rendered on the
   // server and their content is in the initial HTML for search engines and link previews.
   if (!checkRouteEnabled(pathname)) {
-    return <NotFound />;
+    return <NotFoundView />;
   }
 
   return <>{children}</>;

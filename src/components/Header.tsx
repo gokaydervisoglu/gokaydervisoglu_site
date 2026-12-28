@@ -2,16 +2,15 @@
 
 import { useParams } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
-
-import { Fade, Flex, Line, Row, Text, ToggleButton } from "@once-ui-system/core";
+import { useTranslations } from "next-intl";
 
 import { routes, display } from "@/resources";
-import { routing, usePathname, useRouter } from "@/i18n/routing";
+import { Link, routing, usePathname, useRouter } from "@/i18n/routing";
 import type { Locale } from "@/i18n/routing";
-import { useTranslations } from "next-intl";
 import { ThemeToggle } from "./ThemeToggle";
-import styles from "./Header.module.scss";
 import { MobileNav } from "./karma/MobileNav";
+import { KIcon } from "./karma/Icons";
+import styles from "./Header.module.scss";
 
 type TimeDisplayProps = {
   timeZone: string;
@@ -22,6 +21,10 @@ const TimeDisplay: React.FC<TimeDisplayProps> = ({ timeZone, locale = "en-GB" })
   const [currentTime, setCurrentTime] = useState("");
 
   useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return;
+    const mq = window.matchMedia("(min-width: 769px)");
+    let intervalId: ReturnType<typeof setInterval> | undefined;
+
     const updateTime = () => {
       const now = new Date();
       const options: Intl.DateTimeFormatOptions = {
@@ -35,10 +38,23 @@ const TimeDisplay: React.FC<TimeDisplayProps> = ({ timeZone, locale = "en-GB" })
       setCurrentTime(timeString);
     };
 
-    updateTime();
-    const intervalId = setInterval(updateTime, 1000);
+    const syncTimer = () => {
+      if (mq.matches && intervalId === undefined) {
+        updateTime();
+        intervalId = setInterval(updateTime, 1000);
+      } else if (!mq.matches && intervalId !== undefined) {
+        clearInterval(intervalId);
+        intervalId = undefined;
+      }
+    };
 
-    return () => clearInterval(intervalId);
+    syncTimer();
+    mq.addEventListener("change", syncTimer);
+
+    return () => {
+      mq.removeEventListener("change", syncTimer);
+      if (intervalId !== undefined) clearInterval(intervalId);
+    };
   }, [timeZone, locale]);
 
   return <>{currentTime}</>;
@@ -53,247 +69,118 @@ export const Header = () => {
   const params = useParams();
   const t = useTranslations();
 
-  // params.locale from [locale] segment; fall back to checking window.location
   const currentLocale = (params?.locale as string) || "en";
-
-  // Derived: is page currently showing Turkish?
   const [clientLocale, setClientLocale] = useState(currentLocale);
+
   useEffect(() => {
-    // Sync with actual URL locale on client (handles edge cases)
-    const urlLocale = typeof window !== "undefined" && window.location.pathname.startsWith("/tr") ? "tr" : "en";
+    const urlLocale =
+      typeof window !== "undefined" && window.location.pathname.startsWith("/tr") ? "tr" : "en";
     setClientLocale(urlLocale);
   }, [pathname]);
 
   function handleLanguageChange(locale: string) {
     const nextLocale = locale as Locale;
     startTransition(() => {
-      router.replace(
-        // pathname is already locale-stripped by next-intl's usePathname
-        pathname || "/",
-        { locale: nextLocale }
-      );
+      router.replace(pathname || "/", { locale: nextLocale });
     });
   }
 
-  const navLabel = (key: string) => t(`nav.${key}`);
-
-  // Adds locale prefix to hrefs so navigation preserves the current locale.
-  // Default locale ("en") uses no prefix (localePrefix: "as-needed").
-  const localePath = (path: string) =>
-    clientLocale === "tr" ? `/tr${path}` : path;
+  const navClass = (selected: boolean, iconOnly = false) =>
+    [
+      styles.navBtn,
+      iconOnly ? styles.navIconBtn : "",
+      selected ? styles.navBtnSelected : "",
+    ]
+      .filter(Boolean)
+      .join(" ");
 
   return (
     <>
-      <Fade s={{ hide: true }} fillWidth position="fixed" height="80" zIndex={9} />
-      <Fade
-        hide
-        s={{ hide: false }}
-        fillWidth
-        position="fixed"
-        bottom="0"
-        to="top"
-        height="80"
-        zIndex={9}
-      />
+      <div className={styles.fadeTop} aria-hidden="true" />
+      <div className={styles.fadeBottom} aria-hidden="true" />
 
       {/* Mobile: floating bottom menu (pages, theme, language) */}
       <MobileNav />
 
-      {/* Mobile language switcher - fixed side card (replaced by MobileNav, hidden on mobile) */}
-      {routing.locales.length > 1 && (
-        <button
-          onClick={() => {
-            const nextLocale = clientLocale === "en" ? "tr" : "en";
-            handleLanguageChange(nextLocale);
-          }}
-          disabled={isPending}
-          style={{
-            opacity: isPending ? 0.6 : 1,
-          }}
-          className={styles.mobileLangButton}
-        >
-          <Text variant="label-strong-s">{clientLocale.toUpperCase()}</Text>
-        </button>
-      )}
-
-      <Row
-        fitHeight
-        className={styles.position}
-        position="sticky"
-        as="header"
-        zIndex={9}
-        fillWidth
-        padding="8"
-        horizontal="center"
-        data-border="rounded"
-        s={{
-          position: "fixed",
-        }}
-      >
+      <header className={styles.position} data-border="rounded">
         {/* Desktop language switcher - left side */}
-        <Row paddingLeft="12" fillWidth vertical="center" textVariant="body-default-s">
+        <div className={styles.sideLeft}>
           {routing.locales.length > 1 && (
-            <Row
-              s={{ hide: true }}
-              background="page"
-              border="neutral-alpha-weak"
-              radius="m-4"
-              shadow="l"
-              padding="4"
-              gap="2"
-              horizontal="center"
-            >
+            <div className={styles.pill}>
               {routing.locales.map((locale) => (
-                <ToggleButton
+                <button
                   key={locale}
-                  selected={clientLocale === locale}
+                  type="button"
                   onClick={() => handleLanguageChange(locale)}
-                  className={isPending ? "pointer-events-none opacity-60" : ""}
+                  disabled={isPending}
+                  aria-pressed={clientLocale === locale}
+                  className={navClass(clientLocale === locale)}
                 >
                   {locale.toUpperCase()}
-                </ToggleButton>
+                </button>
               ))}
-            </Row>
+            </div>
           )}
-        </Row>
+        </div>
 
         {/* Navigation */}
-        <Row fillWidth horizontal="center">
-          <Row
-            background="page"
-            border="neutral-alpha-weak"
-            radius="m-4"
-            shadow="l"
-            padding="4"
-            horizontal="center"
-            zIndex={1}
-            className={styles.navBar}
-          >
-            <Row gap="4" vertical="center" textVariant="body-default-s" suppressHydrationWarning>
-              {routes["/"] && (
-                <ToggleButton prefixIcon="home" href={localePath("/")} selected={pathname === "/"} />
-              )}
-              <Line background="neutral-alpha-medium" vert maxHeight="24" />
-              {routes["/about"] && (
-                <>
-                  <Row s={{ hide: true }}>
-                    <ToggleButton
-                      prefixIcon="person"
-                      href={localePath("/about")}
-                      label={navLabel("about")}
-                      selected={pathname === "/about"}
-                    />
-                  </Row>
-                  <Row hide s={{ hide: false }}>
-                    <ToggleButton
-                      prefixIcon="person"
-                      href={localePath("/about")}
-                      selected={pathname === "/about"}
-                    />
-                  </Row>
-                </>
-              )}
-              {routes["/work"] && (
-                <>
-                  <Row s={{ hide: true }}>
-                    <ToggleButton
-                      prefixIcon="grid"
-                      href={localePath("/work")}
-                      label={navLabel("work")}
-                      selected={pathname.startsWith("/work")}
-                    />
-                  </Row>
-                  <Row hide s={{ hide: false }}>
-                    <ToggleButton
-                      prefixIcon="grid"
-                      href={localePath("/work")}
-                      selected={pathname.startsWith("/work")}
-                    />
-                  </Row>
-                </>
-              )}
-              {routes["/blog"] && (
-                <>
-                  <Row s={{ hide: true }}>
-                    <ToggleButton
-                      prefixIcon="book"
-                      href={localePath("/blog")}
-                      label={navLabel("blog")}
-                      selected={pathname.startsWith("/blog")}
-                    />
-                  </Row>
-                  <Row hide s={{ hide: false }}>
-                    <ToggleButton
-                      prefixIcon="book"
-                      href={localePath("/blog")}
-                      selected={pathname.startsWith("/blog")}
-                    />
-                  </Row>
-                </>
-              )}
-              {routes["/gallery"] && (
-                <>
-                  <Row s={{ hide: true }}>
-                    <ToggleButton
-                      prefixIcon="gallery"
-                      href={localePath("/gallery")}
-                      label={navLabel("gallery")}
-                      selected={pathname.startsWith("/gallery")}
-                    />
-                  </Row>
-                  <Row hide s={{ hide: false }}>
-                    <ToggleButton
-                      prefixIcon="gallery"
-                      href={localePath("/gallery")}
-                      selected={pathname.startsWith("/gallery")}
-                    />
-                  </Row>
-                </>
-              )}
-              {routes["/contact"] && (
-                <>
-                  <Row s={{ hide: true }}>
-                    <ToggleButton
-                      prefixIcon="email"
-                      href={localePath("/contact")}
-                      label={navLabel("contact")}
-                      selected={pathname.startsWith("/contact")}
-                    />
-                  </Row>
-                  <Row hide s={{ hide: false }}>
-                    <ToggleButton
-                      prefixIcon="email"
-                      href={localePath("/contact")}
-                      selected={pathname.startsWith("/contact")}
-                    />
-                  </Row>
-                </>
-              )}
-              {display.themeSwitcher && (
-                <>
-                  <Line background="neutral-alpha-medium" vert maxHeight="24" />
-                  <ThemeToggle />
-                </>
-              )}
-            </Row>
-          </Row>
-        </Row>
+        <nav className={styles.center} aria-label="Main navigation">
+          <div className={`${styles.pill} ${styles.navBar}`}>
+            {routes["/"] && (
+              <Link
+                href="/"
+                className={navClass(pathname === "/", true)}
+                aria-label={t("nav.home")}
+                aria-current={pathname === "/" ? "page" : undefined}
+              >
+                <KIcon name="home" size={16} />
+              </Link>
+            )}
+            <span className={styles.divider} aria-hidden="true" />
+            {routes["/about"] && (
+              <Link
+                href="/about"
+                className={navClass(pathname === "/about")}
+                aria-current={pathname === "/about" ? "page" : undefined}
+              >
+                <KIcon name="user" size={16} />
+                <span>{t("nav.about")}</span>
+              </Link>
+            )}
+            {routes["/work"] && (
+              <Link
+                href="/work"
+                className={navClass(pathname.startsWith("/work"))}
+                aria-current={pathname.startsWith("/work") ? "page" : undefined}
+              >
+                <KIcon name="grid" size={16} />
+                <span>{t("nav.work")}</span>
+              </Link>
+            )}
+            {routes["/contact"] && (
+              <Link
+                href="/contact"
+                className={navClass(pathname.startsWith("/contact"))}
+                aria-current={pathname.startsWith("/contact") ? "page" : undefined}
+              >
+                <KIcon name="mail" size={16} />
+                <span>{t("nav.contact")}</span>
+              </Link>
+            )}
+            {display.themeSwitcher && (
+              <>
+                <span className={styles.divider} aria-hidden="true" />
+                <ThemeToggle />
+              </>
+            )}
+          </div>
+        </nav>
 
         {/* Time display */}
-        <Flex fillWidth horizontal="end" vertical="center">
-          <Flex
-            paddingRight="12"
-            horizontal="end"
-            vertical="center"
-            textVariant="body-default-s"
-            gap="20"
-          >
-            <Flex s={{ hide: true }}>
-              {display.time && <TimeDisplay timeZone="Europe/Istanbul" />}
-            </Flex>
-          </Flex>
-        </Flex>
-      </Row>
+        <div className={styles.sideRight}>
+          {display.time && <TimeDisplay timeZone="Europe/Istanbul" />}
+        </div>
+      </header>
     </>
   );
 };
