@@ -19,6 +19,7 @@ export function ProjectGrid({
   children?: ReactNode;
 }) {
   const [filter, setFilter] = useState<Filter>("all");
+  const [hasFiltered, setHasFiltered] = useState(false);
   // Where the pressed button sat on screen before the list changed. Changing the list
   // must not move the page: the browser's scroll anchoring can pick a project row that
   // stays in the new list and scroll to follow it, which throws the page down on a phone.
@@ -37,6 +38,7 @@ export function ProjectGrid({
   const choose = (f: Filter, el: HTMLElement) => {
     if (f === filter) return;
     pressed.current = { el, top: el.getBoundingClientRect().top };
+    setHasFiltered(true);
     setFilter(f);
   };
   const count = (f: Filter) =>
@@ -61,7 +63,10 @@ export function ProjectGrid({
           ))}
         </div>
       </section>
-      <div className={styles.plist}>
+      <div
+        key={filter}
+        className={hasFiltered ? `${styles.plist} ${styles.plistFilterEnter}` : styles.plist}
+      >
         {projects
           .filter((p) => filter === "all" || p.category === filter)
           .map((project) => (

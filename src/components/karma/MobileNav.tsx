@@ -1,15 +1,20 @@
 "use client";
 
 import { useEffect, useRef, useState, useTransition, type PointerEvent } from "react";
-import { useLocale, useTranslations } from "next-intl";
-import { useTheme } from "@once-ui-system/core";
+import dynamic from "next/dynamic";
+import { useTranslations, useLocale } from "next-intl";
 import { Link, routing, usePathname, useRouter } from "@/i18n/routing";
 import type { Locale } from "@/i18n/routing";
 import { routes, display } from "@/resources";
-import { GlassLens } from "@/components/liquid-glass/glass-lens";
+import { setAppTheme } from "@/lib/theme";
 import { useGlassAllowed } from "@/lib/ui/glass-prefs";
 import { KIcon } from "./Icons";
 import styles from "./MobileNav.module.scss";
+
+const GlassLens = dynamic(
+  () => import("@/components/liquid-glass/glass-lens").then((m) => m.GlassLens),
+  { ssr: false },
+);
 
 const items = [
   { path: "/", key: "home", icon: "home" },
@@ -24,11 +29,99 @@ export function MobileNav() {
   const pathname = usePathname() ?? "/";
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
-  const { setTheme } = useTheme();
   const [current, setCurrent] = useState("light");
+  const [scrollHidden, setScrollHidden] = useState(false);
+  const interactingRef = useRef(false);
   // Liquid Glass lens (same kit as WARD). Off without WebGL2 or when the phone asks for less
   // motion or transparency: then the CSS pill below slides as before.
   const glass = useGlassAllowed();
+
+  useEffect(() => {
+    setScrollHidden(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return;
+    const mq = window.matchMedia("(max-width: 768px)");
+    let lastY = window.scrollY;
+    let delta = 0;
+    let stopTimer: number | undefined;
+    let active = false;
+
+    const clearTimer = () => {
+      if (stopTimer !== undefined) {
+        window.clearTimeout(stopTimer);
+        stopTimer = undefined;
+      }
+    };
+
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (interactingRef.current) {
+        lastY = y;
+        return;
+      }
+      delta += Math.abs(y - lastY);
+      lastY = y;
+      if (delta > 6) {
+        setScrollHidden(true);
+      }
+      clearTimer();
+      stopTimer = window.setTimeout(() => {
+        delta = 0;
+        setScrollHidden(false);
+      }, 260);
+    };
+
+    const syncListener = () => {
+      if (mq.matches && !active) {
+        lastY = window.scrollY;
+        delta = 0;
+        window.addEventListener("scroll", onScroll, { passive: true });
+        active = true;
+      } else if (!mq.matches && active) {
+        window.removeEventListener("scroll", onScroll);
+        clearTimer();
+        delta = 0;
+        setScrollHidden(false);
+        active = false;
+      }
+    };
+
+    syncListener();
+    mq.addEventListener("change", syncListener);
+
+    return () => {
+      mq.removeEventListener("change", syncListener);
+      if (active) window.removeEventListener("scroll", onScroll);
+      clearTimer();
+    };
+  }, []);
+
+  const pointerEndCleanupRef = useRef<(() => void) | null>(null);
+  useEffect(() => {
+    return () => {
+      pointerEndCleanupRef.current?.();
+      pointerEndCleanupRef.current = null;
+    };
+  }, []);
+
+  const onNavPointerDownCapture = () => {
+    interactingRef.current = true;
+    pointerEndCleanupRef.current?.();
+    const finish = () => {
+      interactingRef.current = false;
+      window.removeEventListener("pointerup", finish);
+      window.removeEventListener("pointercancel", finish);
+      pointerEndCleanupRef.current = null;
+    };
+    window.addEventListener("pointerup", finish, { once: true });
+    window.addEventListener("pointercancel", finish, { once: true });
+    pointerEndCleanupRef.current = () => {
+      window.removeEventListener("pointerup", finish);
+      window.removeEventListener("pointercancel", finish);
+    };
+  };
 
   useEffect(() => {
     const read = () => setCurrent(document.documentElement.getAttribute("data-theme") || "light");
@@ -93,7 +186,12 @@ export function MobileNav() {
   };
 
   return (
-    <nav className={styles.mnav} aria-label={t("karma.nav.mobileMenu")}>
+    <nav
+      className={scrollHidden ? `${styles.mnav} ${styles.mnavHidden}` : styles.mnav}
+      data-scroll-hidden={scrollHidden ? "true" : undefined}
+      aria-label={t("karma.nav.mobileMenu")}
+      onPointerDownCapture={onNavPointerDownCapture}
+    >
       <div
         ref={tabsRef}
         className={glass ? `${styles.tabs} ${styles.glassTabs}` : styles.tabs}
@@ -151,7 +249,7 @@ export function MobileNav() {
         <button
           type="button"
           aria-label={t("karma.nav.toggleTheme")}
-          onClick={() => setTheme(current === "dark" ? "light" : "dark")}
+          onClick={() => setAppTheme(current === "dark" ? "light" : "dark")}
         >
           <KIcon name={current === "dark" ? "sun" : "moon"} size={18} />
         </button>

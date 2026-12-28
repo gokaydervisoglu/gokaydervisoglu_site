@@ -1,6 +1,6 @@
-/* eslint-disable @next/next/no-img-element */
 import { Fragment } from "react";
-import { Meta, Schema } from "@once-ui-system/core";
+import Image from "next/image";
+import { generatePageMetadata, JsonLdSchema } from "@/lib/seo";
 import { baseURL, renderContent } from "@/resources";
 import { person } from "@/resources";
 import { Link } from "@/i18n/routing";
@@ -20,7 +20,7 @@ export async function generateMetadata({
   const t = await getTranslations({ locale });
   const { about } = renderContent(t);
 
-  return Meta.generate({
+  return generatePageMetadata({
     title: about.title,
     description: about.description,
     baseURL: baseURL,
@@ -54,7 +54,7 @@ export default async function About({
 
   return (
     <main className={styles.wrap}>
-      <Schema
+      <JsonLdSchema
         as="webPage"
         baseURL={baseURL}
         title={about.title}
@@ -72,7 +72,15 @@ export default async function About({
         <div className={styles.atxt}>
           <p className={`${styles.eyebrow} ${styles.onlySm} ${styles.eyebrowSm}`}>{eyebrow}</p>
           <div className={styles.idrow}>
-            <img className={styles.av} src={person.avatar} alt={person.name} />
+            <Image
+              className={styles.av}
+              src={person.avatar}
+              alt={person.name}
+              width={136}
+              height={136}
+              sizes="68px"
+              priority
+            />
             <div className={styles.idcol}>
               <p className={`${styles.eyebrow} ${styles.hideSm}`}>{eyebrow}</p>
               <h1 className={styles.aname}>{person.name}</h1>
@@ -99,7 +107,15 @@ export default async function About({
           </div>
         </div>
         <aside className={`${styles.pcard} ${styles.hideSm}`}>
-          <img className={styles.ph} src={person.avatar} alt={person.name} />
+          <Image
+            className={styles.ph}
+            src={person.avatar}
+            alt={person.name}
+            width={560}
+            height={700}
+            sizes="(max-width: 760px) 0px, 280px"
+            priority
+          />
         </aside>
       </section>
 
@@ -149,7 +165,12 @@ export default async function About({
                     </>
                   );
                   return item.link ? (
-                    <Link key={item.title} href={item.link} className={styles.arow}>
+                    <Link
+                      key={item.title}
+                      href={item.link}
+                      className={styles.arow}
+                      prefetch={false}
+                    >
                       {inner}
                     </Link>
                   ) : (

@@ -1,4 +1,3 @@
-import { Text } from "@once-ui-system/core";
 import { person, social, newsletter, home, about, blog, work, gallery, contact } from "./content";
 import { i18n } from "./once-ui.config";
 
@@ -23,9 +22,7 @@ function renderContent(t: TranslationFunction) {
     subline: (
       <>
         {t("home.sublinePre")}
-        <Text as="span" size="xl" weight="strong">
-          {t("home.sublineStrong")}
-        </Text>
+        <strong>{t("home.sublineStrong")}</strong>
         {t("home.sublinePost")}
       </>
     ),

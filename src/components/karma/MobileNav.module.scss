@@ -26,6 +26,10 @@
       inset 0 1px 0 rgba(255, 255, 255, 0.35),
       0 10px 30px rgba(0, 0, 0, 0.16);
     font-family: var(--font-body);
+    transition:
+      transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.26s ease;
+    will-change: transform, opacity;
 
     a,
     button {
@@ -138,7 +142,22 @@
     will-change: transform;
   }
 
+  .mnavHidden {
+    transform: translateX(-50%) translateY(calc(100% + 28px));
+    opacity: 0;
+    pointer-events: none;
+  }
+
   @media (prefers-reduced-motion: reduce) {
+    .mnav {
+      transition: opacity 0.15s ease;
+    }
+
+    .mnavHidden {
+      transform: translateX(-50%);
+      opacity: 0;
+    }
+
     .pill,
     .mnav a {
       transition: none;
