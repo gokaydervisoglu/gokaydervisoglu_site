@@ -1,8 +1,7 @@
 "use client";
 
-import { useParams } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 import { routes, display } from "@/resources";
 import { Link, routing, usePathname, useRouter } from "@/i18n/routing";
@@ -66,17 +65,8 @@ export const Header = () => {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const pathname = usePathname() ?? "";
-  const params = useParams();
+  const clientLocale = useLocale();
   const t = useTranslations();
-
-  const currentLocale = (params?.locale as string) || "en";
-  const [clientLocale, setClientLocale] = useState(currentLocale);
-
-  useEffect(() => {
-    const urlLocale =
-      typeof window !== "undefined" && window.location.pathname.startsWith("/tr") ? "tr" : "en";
-    setClientLocale(urlLocale);
-  }, [pathname]);
 
   function handleLanguageChange(locale: string) {
     const nextLocale = locale as Locale;

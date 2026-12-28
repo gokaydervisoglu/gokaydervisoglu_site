@@ -15,6 +15,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { RouteGuard } from "@/components/RouteGuard";
 import { PageBackground } from "@/components/PageBackground";
+import { ThemeSync } from "@/components/ThemeSync";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -74,6 +75,15 @@ export default async function LocaleLayout({
       lang={locale}
       suppressHydrationWarning
       className={classNames(fonts.body.variable, fonts.code.variable)}
+      data-brand={style.brand}
+      data-accent={style.accent}
+      data-neutral={style.neutral}
+      data-solid={style.solid}
+      data-solid-style={style.solidStyle}
+      data-border={style.border}
+      data-surface={style.surface}
+      data-transition={style.transition}
+      data-scaling={style.scaling}
     >
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -112,6 +122,7 @@ export default async function LocaleLayout({
         />
       </head>
       <body className="appBody">
+        <ThemeSync locale={locale} />
         <PageBackground />
         <NextIntlClientProvider messages={clientMessages}>
           <div className="appTopSpacer" aria-hidden="true" />
